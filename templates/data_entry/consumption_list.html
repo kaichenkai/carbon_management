@@ -143,17 +143,17 @@ body > table.fixed-header-table thead th {
                         <col style="width:4%">   <!-- 序号 -->
                         <col style="width:6%">   <!-- 餐厅 -->
                         <col style="width:7%">   <!-- 产品编码 -->
-                        <col style="width:16%">  <!-- 产品名称 -->
-                        <col style="width:7%">   <!-- 订单日期 -->
+                        <col style="width:15%">  <!-- 产品名称 -->
+                        <col style="width:6%">   <!-- 订单日期 -->
                         <col style="width:7%">   <!-- 消耗时间 -->
                         <col style="width:7%">   <!-- 一级分类 -->
-                        <col style="width:9%">   <!-- 二级分类 -->
+                        <col style="width:8%">   <!-- 二级分类 -->
                         <col style="width:6%">   <!-- 碳排放系数 -->
                         <col style="width:6%">   <!-- 消耗数量 -->
                         <col style="width:7%">   <!-- 碳排放量 -->
                         <col style="width:5%">   <!-- 成本 -->
                         <col style="width:6%">   <!-- 备注 -->
-                        <col style="width:5%">   <!-- 操作 -->
+                        <col style="width:7%">   <!-- 操作 -->
                     </colgroup>
                     <thead>
                         <tr>
@@ -377,7 +377,7 @@ body > table.fixed-header-table thead th {
                                 {% endif %}
                             </td>
                             
-                            <td>
+                            <td style="white-space:nowrap;">
                                 <div class="d-flex align-items-center" style="gap:12px;">
                                     <a href="{% url 'consumption_edit' consumption.pk %}" class="btn-action">{% trans "编辑" %}</a>
                                     <a href="{% url 'consumption_delete' consumption.pk %}" class="action-icon-danger" title="{% trans '删除' %}" onclick="return confirm('{% trans "确定要删除这条记录吗？" %}')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></a>
