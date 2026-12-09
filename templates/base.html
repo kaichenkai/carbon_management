@@ -119,6 +119,9 @@
             background: #f4f6f5;
             border-color: #d6e1de;
             color: #064b39;
+            border-radius: var(--border-radius);
+            padding: 10px 24px;
+            font-weight: 500;
         }
         
         .btn-outline-secondary:hover, .btn-outline-secondary:active, .btn-outline-secondary:focus {
@@ -128,6 +131,15 @@
         }
         
         .btn svg { width: 16px; height: 16px; }
+        
+        /* Page header icons + breadcrumbs */
+        h2 > .bi { font-size: 1.7rem; color: #277c61; }
+        h2:has(> .bi) { display: flex; align-items: center; gap: 12px; }
+        .breadcrumb { font-size: 13.5px; margin-bottom: 0; }
+        .breadcrumb-item a { color: #277c61; text-decoration: none; }
+        .breadcrumb-item a:hover { color: #064b39; text-decoration: underline; }
+        .breadcrumb-item.active { color: #5e7278; }
+        .breadcrumb-item + .breadcrumb-item::before { color: #9aa7a5; }
         
         /* Row actions: ghost text buttons (prototype style) */
         .btn-action, .action-link {

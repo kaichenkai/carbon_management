@@ -7,8 +7,8 @@
 
 {% block content %}
 <div class="container mt-4">
-    <div class="row mb-4">
-        <div class="col">
+    <div class="row mb-4 justify-content-center">
+        <div class="col-lg-8">
             <h2>
                 <i class="bi bi-{% if coefficient %}pencil{% else %}plus-circle{% endif %}"></i>
                 {% if coefficient %}{% trans "编辑系数" %}{% else %}{% trans "新增系数" %}{% endif %}
@@ -98,7 +98,7 @@
                         </div>
                         
                         <div class="d-flex gap-2 justify-content-end mt-4">
-                            <button type="button" onclick="window.location.href='{% url 'coefficient_list' %}'" class="btn btn-secondary d-inline-flex align-items-center">
+                            <button type="button" onclick="window.location.href='{% url 'coefficient_list' %}'" class="btn btn-outline-secondary d-inline-flex align-items-center">
                                 <i class="bi bi-x-circle me-1"></i> {% trans "取消" %}
                             </button>
                             <button type="submit" class="btn btn-primary d-inline-flex align-items-center">

@@ -12,7 +12,7 @@
 {% block extra_css %}
 <style>
 /* Ensure form buttons have consistent border radius */
-.btn-secondary {
+.btn-outline-secondary {
     border-radius: 12px;
 }
 </style>
@@ -21,7 +21,7 @@
 {% block content %}
 <div class="container-fluid mt-4 px-0">
     <div class="row mb-4">
-        <div class="col">
+        <div class="col-lg-8 col-md-10 mx-auto">
             <!-- <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{% url 'consumer_list' %}">{% trans "消费者数据" %}</a></li>
@@ -120,7 +120,7 @@
 
                         <!-- Form Actions -->
                         <div class="d-flex gap-2 justify-content-end">
-                            <a href="{% url 'consumer_list' %}" class="btn btn-secondary d-inline-flex align-items-center">
+                            <a href="{% url 'consumer_list' %}" class="btn btn-outline-secondary d-inline-flex align-items-center">
                                 <i class="bi bi-x-circle me-1"></i>
                                 <span>{% trans "取消" %}</span>
                             </a>

@@ -8,7 +8,7 @@
 {% block extra_css %}
 <style>
 /* Ensure form buttons have consistent border radius */
-.btn-secondary {
+.btn-outline-secondary {
     border-radius: 12px;
 }
 </style>
@@ -17,7 +17,7 @@
 {% block content %}
 <div class="container-fluid mt-4 px-0">
     <div class="row mb-4">
-        <div class="col">
+        <div class="col-lg-10 mx-auto">
             <h2>
                 <i class="bi bi-clipboard-data"></i>
                 {% if consumption %}{% trans "编辑消耗记录" %}{% else %}{% trans "新增消耗记录" %}{% endif %}
@@ -202,7 +202,7 @@
                         </div>
                         
                         <div class="d-flex gap-2 justify-content-end mt-4">
-                            <button type="button" onclick="window.location.href='{% url 'consumption_list' %}'" class="btn btn-secondary d-inline-flex align-items-center">
+                            <button type="button" onclick="window.location.href='{% url 'consumption_list' %}'" class="btn btn-outline-secondary d-inline-flex align-items-center">
                                 <i class="bi bi-x-circle me-1"></i>
                                 <span>{% trans "取消" %}</span>
                             </button>
