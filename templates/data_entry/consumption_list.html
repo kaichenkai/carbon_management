@@ -144,7 +144,7 @@ body > table.fixed-header-table thead th {
                         <col style="width:6%">   <!-- 餐厅 -->
                         <col style="width:7%">   <!-- 产品编码 -->
                         <col style="width:15%">  <!-- 产品名称 -->
-                        <col style="width:6%">   <!-- 订单日期 -->
+                        <col style="width:7%">   <!-- 订单日期 -->
                         <col style="width:7%">   <!-- 消耗时间 -->
                         <col style="width:7%">   <!-- 一级分类 -->
                         <col style="width:8%">   <!-- 二级分类 -->
@@ -152,7 +152,7 @@ body > table.fixed-header-table thead th {
                         <col style="width:6%">   <!-- 消耗数量 -->
                         <col style="width:7%">   <!-- 碳排放量 -->
                         <col style="width:5%">   <!-- 成本 -->
-                        <col style="width:6%">   <!-- 备注 -->
+                        <col style="width:5%">   <!-- 备注 -->
                         <col style="width:7%">   <!-- 操作 -->
                     </colgroup>
                     <thead>
@@ -346,7 +346,7 @@ body > table.fixed-header-table thead th {
                                 <span class="text-muted">-</span>
                                 {% endif %}
                             </td>
-                            <td>{{ consumption.order_date|date:"Y-m-d" }}</td>
+                            <td style="white-space:nowrap;">{{ consumption.order_date|date:"Y-m-d" }}</td>
                             <td>
                                 {% if consumption.consumption_time %}
                                 {{ consumption.consumption_time|time:"H:i" }}
