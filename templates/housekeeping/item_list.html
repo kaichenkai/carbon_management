@@ -1,0 +1,98 @@
+{% extends 'housekeeping/base.html' %}
+{% load i18n %}
+
+{% block hk_content %}
+<div class="hk-card p-3 mb-3">
+    <h4 class="fw-bold mb-1" style="color:#111827;">{% trans "系数库管理" %}</h4>
+    <p class="hk-muted mb-0" style="font-size:13.5px;">{% trans "维护客房板块物品基础资料与碳排放系数，作为两套模型共用的核算依据" %}</p>
+</div>
+
+<!-- Filters + actions -->
+<div class="hk-card p-3 mb-3">
+    <form method="get" class="d-flex align-items-center gap-2 flex-wrap">
+        <input type="text" name="q" value="{{ q }}" class="form-control hk-input" style="width:270px;" placeholder="{% trans '搜索编号 / 名称 / 规格' %}">
+        <select name="category" class="form-select hk-input" style="width:150px;" onchange="this.form.submit()">
+            <option value="">{% trans "全部类别" %}</option>
+            {% for key, label in category_choices %}
+            <option value="{{ key }}" {% if category == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="status" class="form-select hk-input" style="width:130px;" onchange="this.form.submit()">
+            <option value="">{% trans "全部状态" %}</option>
+            <option value="active" {% if status == 'active' %}selected{% endif %}>{% trans "启用" %}</option>
+            <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>{% trans "停用" %}</option>
+        </select>
+        <select name="method" class="form-select hk-input" style="width:130px;" onchange="this.form.submit()">
+            <option value="">{% trans "全部方式" %}</option>
+            {% for key, label in method_choices %}
+            <option value="{{ key }}" {% if method == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="hk-btn-outline"><i class="bi bi-search me-1"></i>{% trans "搜索" %}</button>
+        <div class="ms-auto d-flex gap-2 flex-wrap">
+            <a href="{% url 'housekeeping_item_create' %}" class="hk-btn-outline text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>{% trans "新增物品" %}</a>
+            <a href="{% url 'housekeeping_item_import' %}" class="hk-btn-outline text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>{% trans "导入" %}</a>
+            <a href="{% url 'housekeeping_item_export' %}" class="hk-btn-outline text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>{% trans "导出" %}</a>
+            <a href="{% url 'housekeeping_item_template' %}" class="hk-btn-outline text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>{% trans "模板" %}</a>
+        </div>
+    </form>
+</div>
+
+<!-- Table -->
+<div class="hk-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table hk-table">
+            <thead>
+                <tr>
+                    <th>{% trans "类别" %}</th>
+                    <th>{% trans "物品编号" %}</th>
+                    <th>{% trans "名称" %}</th>
+                    <th>{% trans "核算单位" %}</th>
+                    <th>{% trans "默认系数" %}</th>
+                    <th>{% trans "系数单位" %}</th>
+                    <th>{% trans "单房方式" %}</th>
+                    <th>{% trans "状态" %}</th>
+                    <th>{% trans "操作" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.get_category_display }}</td>
+                    <td class="hk-muted" style="font-family:monospace; font-size:13px;">{{ item.code }}</td>
+                    <td>
+                        <div class="fw-semibold" style="font-size:13.5px;">{{ item.name }}</div>
+                        {% if item.name_en %}<div class="hk-muted" style="font-size:12px;">{{ item.name_en }}</div>{% endif %}
+                    </td>
+                    <td>{{ item.unit }}</td>
+                    <td class="hk-num">{{ item.coefficient|floatformat:4 }}</td>
+                    <td class="hk-muted" style="font-size:12.5px;">{{ item.coefficient_unit }}</td>
+                    <td>{{ item.get_method_display }}</td>
+                    <td>
+                        {% if item.is_active %}
+                        <span class="hk-badge hk-badge-green">{% trans "启用" %}</span>
+                        {% else %}
+                        <span class="hk-badge hk-badge-gray">{% trans "停用" %}</span>
+                        {% endif %}
+                    </td>
+                    <td style="white-space:nowrap;">
+                        <a href="{% url 'housekeeping_item_edit' item.pk %}" class="btn-action">{% trans "编辑" %}</a>
+                        <form method="post" action="{% url 'housekeeping_item_toggle' item.pk %}" class="d-inline ms-3">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-action {% if item.is_active %}btn-action-danger{% endif %}">
+                                {% if item.is_active %}{% trans "停用" %}{% else %}{% trans "启用" %}{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9" class="text-center hk-muted py-5">{% trans "暂无物品" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="pg-footer text-center">
+        <span class="pg-info">{% blocktrans with n=items|length %}共 {{ n }} 条{% endblocktrans %}</span>
+    </div>
+</div>
+{% endblock %}

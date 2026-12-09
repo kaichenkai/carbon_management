@@ -19,10 +19,10 @@
     <!-- Custom CSS -->
     <style>
         :root {
-            --primary-color: #2ecc71;
-            --secondary-color: #27ae60;
+            --primary-color: #277c61;
+            --secondary-color: #1f6450;
             --dark-color: #1a1a1a;
-            --light-color: #f8f9fa;
+            --light-color: #f4f6f5;
             --border-radius: 12px;
         }
         
@@ -32,7 +32,7 @@
         }
         
         .navbar {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: #0f332a;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
@@ -50,22 +50,44 @@
             border-radius: 6px;
         }
         
+        .navbar-brand .leaf-chip {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #277c61;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #e1eae6;
+        }
+        .navbar-brand .leaf-chip svg { width: 18px; height: 18px; }
+        
         .nav-link {
-            color: rgba(255,255,255,0.9) !important;
-            transition: all 0.3s;
+            color: rgba(225, 234, 230, 0.8) !important;
+            transition: background 0.15s ease, color 0.15s ease;
+            border-radius: 8px;
+            padding: 9px 16px !important;
+            margin: 0 6px;
         }
         
         .nav-link:hover {
+            background: rgba(225, 234, 230, 0.1);
             color: white !important;
-            transform: translateY(-2px);
+        }
+        
+        .nav-link:active {
+            background: rgba(225, 234, 230, 0.16);
+            color: white !important;
         }
         
         .nav-link.active-page {
-            background: rgba(255, 255, 255, 0.18);
-            border-radius: 8px;
+            background: #277c61;
             color: white !important;
             font-weight: 600;
-            box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.35);
+        }
+        
+        .nav-link.active-page:hover, .nav-link.active-page:active {
+            background: #1f6450;
         }
         
         .btn-primary {
@@ -80,8 +102,78 @@
         .btn-primary:hover {
             background: var(--secondary-color);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+            box-shadow: 0 4px 12px rgba(39, 124, 97, 0.3);
         }
+        
+        .btn-success {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-success:hover, .btn-success:active, .btn-success:focus {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-outline-secondary {
+            background: #f4f6f5;
+            border-color: #d6e1de;
+            color: #064b39;
+        }
+        
+        .btn-outline-secondary:hover, .btn-outline-secondary:active, .btn-outline-secondary:focus {
+            background: #2c7d45;
+            border-color: #2c7d45;
+            color: #fff;
+        }
+        
+        .btn svg { width: 16px; height: 16px; }
+        
+        /* Row actions: ghost text buttons (prototype style) */
+        .btn-action, .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color .15s, color .15s;
+        }
+        .btn-action { color: #064b39; padding-left: 6px; }
+        .action-link { color: #5e7278; }
+        .btn-action:hover, .action-link:hover {
+            background: rgba(39,124,97,.1);
+            color: #064b39;
+            text-decoration: none;
+        }
+        .btn-action-danger { color: #db2424; }
+        .btn-action-danger:hover { color: #b91c1c; background: #fee2e2; text-decoration: none; }
+        .action-icon-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px;
+            width: 32px;
+            border: none;
+            background: transparent;
+            color: #db2424;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color .15s, color .15s;
+        }
+        .action-icon-danger:hover { color: #b91c1c; background: #fee2e2; }
+
+        .pg-footer { border-top: 1px solid #eef2f0; padding: 12px 20px; margin-bottom: 12px; background: rgba(238,242,240,.4); border-radius: 0 0 var(--border-radius) var(--border-radius); }
+        .pg-info { font-size: 12.5px; color: #5e7278; }
+        .pg-btn { min-width: 30px; height: 30px; padding: 0 9px; border-radius: 6px; border: 1px solid #d6e1de; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #064b39; text-decoration: none; transition: background .15s, color .15s; }
+        .pg-btn:hover { background: #eef6f2; color: #064b39; }
+        .pg-btn.active { background: #277c61; border-color: #277c61; color: #fff; font-weight: 500; }
+        .pg-btn.active:hover { background: #277c61; color: #fff; }
         
         .card {
             border: none;
@@ -103,24 +195,126 @@
         
         .form-control:focus, .form-select:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(46, 204, 113, 0.25);
+            box-shadow: 0 0 0 0.2rem rgba(39, 124, 97, 0.25);
+        }
+        
+        .form-select {
+            color: #064b39;
+            font-weight: 500;
+            border-color: #d6e1de;
+            border-radius: 10px;
+            padding: 9px 36px 9px 14px;
+            background-color: #fff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23064b39' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-position: right 12px center;
+            background-size: 16px;
+            box-shadow: 0 1px 2px rgba(6, 75, 57, .04);
+        }
+        
+        .form-select:hover {
+            border-color: #b9cfc9;
+        }
+        
+        .form-select:focus {
+            border-color: #277c61;
+            box-shadow: 0 0 0 3px rgba(39, 124, 97, .12);
+        }
+
+        .operation-bar .form-control, .operation-bar .form-select {
+            font-size: 14px;
+        }
+
+        .operation-bar .btn {
+            background: #f4f6f5;
+            border: 1px solid #d6e1de;
+            color: #064b39;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 14px;
+        }
+        .operation-bar .btn:hover, .operation-bar .btn:focus, .operation-bar .btn:active {
+            background: #2c7d45;
+            border-color: #2c7d45;
+            color: #fff;
         }
         
         .table {
             background: white;
             border-radius: var(--border-radius);
             overflow: hidden;
+            --bs-table-color: #064b39;
+            --bs-table-striped-color: #064b39;
+            --bs-table-hover-color: #064b39;
+        }
+        
+        .table > :not(caption) > * > * {
+            padding: 0.55rem 0.9rem;
+        }
+        
+        .table.table-sm > :not(caption) > * > * {
+            padding: 0.5rem 0.7rem;
+        }
+        
+        .table thead th {
+            --bs-table-color: #5e7278;
+        }
+        
+        .table thead a {
+            color: inherit !important;
         }
         
         .table thead {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
+            background: transparent;
+            color: #5e7278;
+        }
+        
+        .table thead th {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .table thead th svg {
+            position: relative;
+            top: 2px;
+        }
+        
+        .table td, .table th {
+            border-color: #d6e1de;
         }
         
         .badge {
             padding: 6px 12px;
             border-radius: 6px;
             font-weight: 500;
+        }
+        .badge-outline-green {
+            background: #eef6f2;
+            border: 1px solid #c9e2d5;
+            color: #277c61;
+            font-weight: 600;
+        }
+        
+        /* Pagination: green theme */
+        .page-link {
+            color: #064b39;
+            border-color: #d6e1de;
+            background: #fff;
+        }
+        .page-link:hover {
+            color: #fff;
+            background: #2c7d45;
+            border-color: #2c7d45;
+        }
+        .page-link:focus { box-shadow: 0 0 0 2px rgba(39,124,97,.25); color: #064b39; }
+        .page-item.active .page-link {
+            background: #277c61;
+            border-color: #277c61;
+            color: #fff;
+        }
+        .page-item.disabled .page-link {
+            color: #adb5bd;
+            background: #fff;
+            border-color: #d6e1de;
         }
         
         .alert {
@@ -129,17 +323,45 @@
             padding: 16px 20px;
         }
         
+        .alert-info {
+            background-color: #eef6f2;
+            border: 1px solid #c9e2d5;
+            color: #064b39;
+        }
+        
+        .bg-primary { background-color: #277c61 !important; }
+        
+        .form-check-input:checked,
+        .form-check-input[type="checkbox"]:indeterminate {
+            background-color: #277c61;
+            border-color: #277c61;
+        }
+        .form-check-input:focus {
+            border-color: #277c61;
+            box-shadow: 0 0 0 0.25rem rgba(39, 124, 97, .25);
+        }
+        
+        .dropdown-item.active,
+        .dropdown-item:active {
+            background-color: #277c61;
+            color: #fff;
+        }
+        .dropdown-item:hover:not(.active) {
+            background-color: #eef6f2;
+            color: #064b39;
+        }
+        
         .language-switcher {
             position: relative;
         }
         
         .language-switcher button {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1.5px solid rgba(46, 204, 113, 0.3);
-            color: var(--primary-color);
-            padding: 8px 16px;
-            border-radius: 20px;
-            transition: all 0.3s;
+            background: transparent;
+            border: none;
+            color: rgba(225, 234, 230, .8);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: background .15s, color .15s;
             font-weight: 500;
             font-size: 14px;
             display: flex;
@@ -149,14 +371,29 @@
         }
         
         .language-switcher button:hover {
-            background: rgba(255, 255, 255, 1);
-            border-color: var(--primary-color);
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(46, 204, 113, 0.2);
+            background: rgba(225, 234, 230, .1);
+            color: #fff;
         }
         
         .language-switcher button i {
-            font-size: 16px;
+            font-size: 15px;
+        }
+        
+        /* Right-side aux items (user, logout) — same ghost style as nav links */
+        .nav-aux {
+            color: rgba(225, 234, 230, .8) !important;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background .15s, color .15s;
+        }
+        .nav-aux:hover {
+            background: rgba(225, 234, 230, .1);
+            color: #fff !important;
+        }
+        .nav-aux-outline {
+            border: 1px solid rgba(225, 234, 230, .28);
         }
         
         /* Flatpickr 自定义样式 */
@@ -201,7 +438,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark mb-4">
         <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'dashboard' %}">
-                <img src="{% static 'images/leaf-icon.svg' %}" alt="Leaf Icon">
+                <span class="leaf-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
                 {% trans "碳排放管理系统" %}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -209,6 +446,48 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
+                    {% if 'housekeeping_' in request.resolver_match.url_name|default:'' %}
+                    <!-- Module switcher: guestrooms -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active-page" href="#" id="moduleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-house-door"></i> {% trans "客房板块" %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="moduleDropdown">
+                            <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="bi bi-shop"></i> {% trans "餐厅板块" %}</a></li>
+                            <li><a class="dropdown-item active" href="{% url 'housekeeping_dashboard' %}"><i class="bi bi-house-door"></i> {% trans "客房板块" %}</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'housekeeping_dashboard' %} active-page{% endif %}" href="{% url 'housekeeping_dashboard' %}">
+                            <i class="bi bi-speedometer2"></i> {% trans "数据看板" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if 'housekeeping_item' in request.resolver_match.url_name|default:'' %} active-page{% endif %}" href="{% url 'housekeeping_item_list' %}">
+                            <i class="bi bi-boxes"></i> {% trans "系数库管理" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'housekeeping_room_model' %} active-page{% endif %}" href="{% url 'housekeeping_room_model' %}">
+                            <i class="bi bi-diagram-3"></i> {% trans "客房标准模型" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if 'housekeeping_monthly' in request.resolver_match.url_name|default:'' or 'housekeeping_record' in request.resolver_match.url_name|default:'' or 'housekeeping_annual' in request.resolver_match.url_name|default:'' %} active-page{% endif %}" href="{% url 'housekeeping_monthly' %}">
+                            <i class="bi bi-calendar3"></i> {% trans "月度实际消耗" %}
+                        </a>
+                    </li>
+                    {% else %}
+                    <!-- Module switcher: restaurant -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active-page" href="#" id="moduleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-shop"></i> {% trans "餐厅板块" %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="moduleDropdown">
+                            <li><a class="dropdown-item active" href="{% url 'dashboard' %}"><i class="bi bi-shop"></i> {% trans "餐厅板块" %}</a></li>
+                            <li><a class="dropdown-item" href="{% url 'housekeeping_dashboard' %}"><i class="bi bi-house-door"></i> {% trans "客房板块" %}</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link{% if request.resolver_match.url_name == 'dashboard' %} active-page{% endif %}" href="{% url 'dashboard' %}">
                             <i class="bi bi-speedometer2"></i> {% trans "数据看板" %}
@@ -226,6 +505,7 @@
                         </a>
                     </li>
                     {% endif %}
+                    {% endif %}
                 </ul>
                 <div class="d-flex align-items-center gap-3">
                     <div class="language-switcher">
@@ -239,11 +519,11 @@
                             </button>
                         </form>
                     </div>
-                    <a href="{% url 'profile' %}" class="text-white text-decoration-none">
+                    <a href="{% url 'profile' %}" class="nav-aux">
                         <i class="bi bi-person-circle"></i> {{ user.username }}
                         {% if user.hotel %}({{ user.hotel.code }}){% endif %}
                     </a>
-                    <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-light">
+                    <a href="{% url 'logout' %}" class="nav-aux nav-aux-outline">
                         <i class="bi bi-box-arrow-right"></i> {% trans "退出" %}
                     </a>
                 </div>

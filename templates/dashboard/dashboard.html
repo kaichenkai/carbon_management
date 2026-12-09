@@ -5,9 +5,9 @@
 {% block title %}{% trans "数据看板" %} - {% trans "碳排放管理系统" %}{% endblock %}
 
 {% block content %}
-<div class="container-fluid mt-4">
-    <div class="row mb-4">
-        <div class="col-md-3 mb-3">
+<div class="container-fluid mt-4 px-0">
+    <div class="row g-2 mb-3">
+        <div class="col-md-3">
             <div class="card h-100 border-primary shadow" style="border-width: 3px; background-color: #f8f9fa;">
                 <div class="card-body">
                     <h4 class="card-title mb-2">
@@ -18,7 +18,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-md-3">
             <a href="{% url 'data_customization' %}" class="text-decoration-none">
                 <div class="card h-100 border-info shadow-sm" style="border-width: 2px; background-color: #f8f9fa; opacity: 0.6;">
                     <div class="card-body">
@@ -34,7 +34,7 @@
     </div>
 
     <!-- Date Filter -->
-    <div class="card mb-4">
+    <div class="card mb-3">
         <div class="card-body">
             <form method="get" class="row g-3 align-items-end">
                 <div class="col-md-2">
@@ -92,67 +92,59 @@
     </div>
 
     <!-- Summary Cards -->
-    <div class="row mb-4">
+    <div class="row g-3 mb-3">
         <div class="col-md-3">
-            <div class="card text-white" style="background-color: #2ecc71;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="card-title mb-0">{% trans "总记录数" %}</h6>
-                            <h2 class="mt-2 mb-0">{{ total_records }}</h2>
-                            <small>{% trans "条" %}</small>
-                        </div>
-                        <div>
-                            <i class="bi bi-file-text" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
+            <div class="card h-100" style="border:1px solid #e3e8e6;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.04);">
+                <div class="card-body" style="padding:20px;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div style="font-size:13.5px;color:#5e7278;">{% trans "总记录数" %}</div>
+                        <span style="width:40px;height:40px;border-radius:8px;background:rgba(39,124,97,.1);color:#277c61;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-1 mt-1">
+                        <span style="font-size:2rem;line-height:1.15;font-weight:700;color:#064b39;letter-spacing:-.01em;font-variant-numeric:tabular-nums;">{{ total_records }}</span>
+                        <span style="font-size:.8rem;color:#5e7278;">{% trans "条" %}</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card text-white" style="background-color: #2ecc71;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="card-title mb-0">{% trans "总消耗数量" %}</h6>
-                            <h2 class="mt-2 mb-0">{{ total_quantity|floatformat:2 }}</h2>
-                            <small>{% trans "单位（KG）" %}</small>
-                        </div>
-                        <div>
-                            <i class="bi bi-box" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
+            <div class="card h-100" style="border:1px solid #e3e8e6;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.04);">
+                <div class="card-body" style="padding:20px;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div style="font-size:13.5px;color:#5e7278;">{% trans "总消耗数量" %}</div>
+                        <span style="width:40px;height:40px;border-radius:8px;background:rgba(39,124,97,.1);color:#277c61;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-1 mt-1">
+                        <span style="font-size:2rem;line-height:1.15;font-weight:700;color:#064b39;letter-spacing:-.01em;font-variant-numeric:tabular-nums;">{{ total_quantity|floatformat:2 }}</span>
+                        <span style="font-size:.8rem;color:#5e7278;">{% trans "单位（KG）" %}</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card text-white" style="background-color: #2ecc71;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="card-title mb-0">{% trans "总碳排放量" %}</h6>
-                            <h2 class="mt-2 mb-0">{{ total_emission|floatformat:2 }}</h2>
-                            <small>{% trans "千克二氧化碳当量" %}</small>
-                        </div>
-                        <div>
-                            <i class="bi bi-cloud-fog2" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
+            <div class="card h-100" style="border:1px solid #e3e8e6;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.04);">
+                <div class="card-body" style="padding:20px;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div style="font-size:13.5px;color:#5e7278;">{% trans "总碳排放量" %}</div>
+                        <span style="width:40px;height:40px;border-radius:8px;background:rgba(39,124,97,.1);color:#277c61;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-1 mt-1">
+                        <span style="font-size:2rem;line-height:1.15;font-weight:700;color:#064b39;letter-spacing:-.01em;font-variant-numeric:tabular-nums;">{{ total_emission|floatformat:2 }}</span>
+                        <span style="font-size:.8rem;color:#5e7278;">{% trans "千克二氧化碳当量" %}</span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card text-white" style="background-color: #2ecc71;">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="card-title mb-0">{% trans "总成本" %}</h6>
-                            <h2 class="mt-2 mb-0">{{ total_cost|floatformat:2 }}</h2>
-                            <small>{% trans "单位（HK$）" %}</small>
-                        </div>
-                        <div>
-                            <i class="bi bi-cash-coin" style="font-size: 3rem; opacity: 0.5;"></i>
-                        </div>
+            <div class="card h-100" style="border:1px solid #e3e8e6;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.04);">
+                <div class="card-body" style="padding:20px;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div style="font-size:13.5px;color:#5e7278;">{% trans "总成本" %}</div>
+                        <span style="width:40px;height:40px;border-radius:8px;background:rgba(39,124,97,.1);color:#277c61;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-1 mt-1">
+                        <span style="font-size:2rem;line-height:1.15;font-weight:700;color:#064b39;letter-spacing:-.01em;font-variant-numeric:tabular-nums;">{{ total_cost|floatformat:2 }}</span>
+                        <span style="font-size:.8rem;color:#5e7278;">{% trans "单位（HK$）" %}</span>
                     </div>
                 </div>
             </div>
@@ -160,7 +152,7 @@
     </div>
 
     <!-- Charts Row 1 -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-lg-8">
             <div class="card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -188,7 +180,7 @@
     </div>
 
     <!-- Charts Row 2 - Cost Charts -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-lg-8">
             <div class="card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -216,7 +208,7 @@
     </div>
 
     <!-- Charts Row 3 - Consumer Data Charts -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-lg-8">
             <div class="card h-100">
                 <div class="card-header">
@@ -240,7 +232,7 @@
     </div>
 
     <!-- Charts Row 3 - Category Charts with Tabs -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-lg-12">
             <div class="card h-100">
                 <div class="card-header">
@@ -372,6 +364,8 @@ const emissionChart = new Chart(emissionCtx, {
         datasets: [{
             label: '{% trans "碳排放量(kgCO2e)" %}',
             data: currentData.emissions,
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -428,8 +422,8 @@ const departmentChart = new Chart(departmentCtx, {
         datasets: [{
             label: '{% trans "碳排放量(kgCO2e)" %}',
             data: sortedDeptEmissions,
-            backgroundColor: 'rgba(54, 162, 235, 0.5)',
-            borderColor: 'rgba(54, 162, 235, 1)',
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -536,8 +530,8 @@ const costChart = new Chart(costCtx, {
         datasets: [{
             label: '{% trans "总成本" %} (HK$)',
             data: currentCostData.costs,
-            // backgroundColor: 'rgba(230, 126, 34, 0.6)',
-            // borderColor: 'rgba(230, 126, 34, 1)',
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -592,8 +586,8 @@ const restaurantCostChart = new Chart(restaurantCostCtx, {
         datasets: [{
             label: '{% trans "总成本" %} (HK$)',
             data: deptCostValues,
-            // backgroundColor: 'rgba(230, 126, 34, 0.5)',
-            // borderColor: 'rgba(230, 126, 34, 1)',
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -637,6 +631,8 @@ const categoryChart = new Chart(categoryChartCtx, {
         datasets: [{
             label: '{% trans "碳排放量" %} (kgCO2e)',
             data: categoryLevel1Emissions,
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -696,8 +692,8 @@ function showLevel2Chart(categoryName) {
     // Update chart data
     categoryChart.data.labels = level2Data.labels;
     categoryChart.data.datasets[0].data = level2Data.emissions;
-    categoryChart.data.datasets[0].backgroundColor = 'rgba(75, 192, 192, 0.7)';
-    categoryChart.data.datasets[0].borderColor = 'rgba(75, 192, 192, 1)';
+    categoryChart.data.datasets[0].backgroundColor = 'rgba(53, 160, 154, 0.7)';
+    categoryChart.data.datasets[0].borderColor = 'rgb(53, 160, 154)';
     categoryChart.update();
     
     // Update UI
@@ -713,8 +709,8 @@ function showLevel1Chart() {
     // Update chart data
     categoryChart.data.labels = categoryLevel1Labels;
     categoryChart.data.datasets[0].data = categoryLevel1Emissions;
-    categoryChart.data.datasets[0].backgroundColor = 'rgba(54, 162, 235, 0.7)';
-    categoryChart.data.datasets[0].borderColor = 'rgba(54, 162, 235, 1)';
+    categoryChart.data.datasets[0].backgroundColor = 'rgba(43, 138, 103, 0.65)';
+    categoryChart.data.datasets[0].borderColor = 'rgb(43, 138, 103)';
     categoryChart.update();
     
     // Update UI
@@ -799,6 +795,8 @@ const adjustedDailyChart = new Chart(adjustedDailyCtx, {
         datasets: [{
             label: '{% trans "调整后碳排量" %} (kgCO2e)',
             data: adjustedEmissions,
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },
@@ -855,8 +853,8 @@ const perCapitaChart = new Chart(perCapitaCtx, {
         datasets: [{
             label: '{% trans "人均碳排量" %} (kgCO2e)',
             data: perCapitaRestaurantEmissions,
-            backgroundColor: 'rgba(54, 162, 235, 0.6)',
-            borderColor: 'rgba(54, 162, 235, 1)',
+            backgroundColor: 'rgba(43, 138, 103, 0.65)',
+            borderColor: 'rgb(43, 138, 103)',
             borderWidth: 1
         }]
     },

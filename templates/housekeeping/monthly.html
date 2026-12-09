@@ -1,0 +1,393 @@
+{% extends 'housekeeping/base.html' %}
+{% load i18n %}
+
+{% block hk_content %}
+<div class="hk-card p-3 mb-3">
+    <h4 class="fw-bold mb-1" style="color:#111827;">{% trans "月度实际消耗" %}</h4>
+    <p class="hk-muted mb-0" style="font-size:13.5px;">{% trans "按月录入或导入实际消耗、出库与布草送洗数据，自动计算月度排放并确认归档；年度总览可全年汇总查看" %}</p>
+</div>
+
+<div class="hk-pill-tabs mb-3">
+    <a href="?tab=entry&year={{ year }}&month={{ month }}" class="{% if tab == 'entry' %}active{% endif %}">{% trans "月度录入" %}</a>
+    <a href="?tab=overview&year={{ year }}" class="{% if tab == 'overview' %}active{% endif %}">{% trans "年度总览" %}</a>
+</div>
+
+{% if tab == 'entry' %}
+<!-- ==================== 月度录入 ==================== -->
+<div class="d-flex gap-2 flex-wrap mb-3">
+    <button class="hk-btn-outline" data-bs-toggle="modal" data-bs-target="#addModal" {% if report.status == 'confirmed' %}disabled{% endif %}>
+        <i class="bi bi-plus-lg me-1"></i>{% trans "录入记录" %}
+    </button>
+    <button class="hk-btn-outline" data-bs-toggle="modal" data-bs-target="#batchModal" {% if report.status == 'confirmed' %}disabled{% endif %}>
+        <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>{% trans "批量粘贴" %}
+    </button>
+    <form method="post" action="{% url 'housekeeping_monthly_import' %}" enctype="multipart/form-data" id="importForm" class="d-inline">
+        {% csrf_token %}
+        <input type="hidden" name="report_id" value="{{ report.id }}">
+        <input type="file" name="file" id="importFile" accept=".xlsx,.xls" class="d-none"
+               onchange="document.getElementById('importForm').submit()">
+        <button type="button" class="hk-btn-outline" onclick="document.getElementById('importFile').click()" {% if report.status == 'confirmed' %}disabled{% endif %}>
+            <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>{% trans "导入" %}
+        </button>
+    </form>
+    <a href="{% url 'housekeeping_monthly_template' %}" class="hk-btn-outline text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>{% trans "模板" %}</a>
+</div>
+
+<!-- Filter + status -->
+<div class="hk-card p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <form method="get" class="d-flex align-items-end gap-3 flex-wrap">
+            <input type="hidden" name="tab" value="entry">
+            <div>
+                <label class="hk-label">{% trans "年份" %}</label>
+                <select name="year" class="form-select hk-input" style="width:110px;" onchange="this.form.submit()">
+                    {% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{% blocktrans %}{{ y }}年{% endblocktrans %}</option>{% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="hk-label">{% trans "月份" %}</label>
+                <select name="month" class="form-select hk-input" style="width:90px;" onchange="this.form.submit()">
+                    {% for m in months %}<option value="{{ m }}" {% if m == month %}selected{% endif %}>{% blocktrans %}{{ m }}月{% endblocktrans %}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="pb-1">
+                {% if report.status == 'confirmed' %}
+                <span class="hk-badge hk-badge-green">{% trans "已确认" %}</span>
+                {% else %}
+                <span class="hk-badge hk-badge-amber">{% trans "草稿" %}</span>
+                {% endif %}
+            </div>
+        </form>
+        <div class="d-flex gap-2">
+            {% if report.status == 'confirmed' %}
+            <form method="post" action="{% url 'housekeeping_monthly_unconfirm' report.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="hk-btn-outline"><i class="bi bi-arrow-counterclockwise me-1"></i>{% trans "取消确认" %}</button>
+            </form>
+            {% else %}
+            <form method="post" action="{% url 'housekeeping_monthly_confirm' report.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="hk-btn-outline"><i class="bi bi-check2-circle me-1"></i>{% trans "确认归档" %}</button>
+            </form>
+            {% endif %}
+            <a href="{% url 'housekeeping_monthly_export' report.pk %}" class="hk-btn-outline text-decoration-none"><i class="bi bi-file-earmark-arrow-down me-1"></i>{% trans "导出明细" %}</a>
+        </div>
+    </div>
+</div>
+
+<!-- Summary cards -->
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-4 col-xl-3">
+        <div class="hk-card p-3 h-100">
+            <div class="hk-muted mb-1" style="font-size:13px;">{% trans "月度总排放" %}</div>
+            <div class="d-flex align-items-baseline gap-1">
+                <span class="hk-num hk-num-green hk-num-lg">{{ report.total_emission|floatformat:2 }}</span>
+                <span class="hk-unit">kg CO₂e</span>
+            </div>
+        </div>
+    </div>
+    {% for c in cat_totals %}
+    <div class="col-6 col-md-4 col-xl">
+        <div class="hk-card p-3 h-100">
+            <div class="hk-muted mb-1" style="font-size:12.5px;">{{ c.label }}</div>
+            <span class="hk-num hk-num-dark" style="font-size:1.35rem;">{{ c.value|floatformat:2 }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Records table -->
+<div class="hk-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table hk-table">
+            <thead>
+                <tr>
+                    <th>{% trans "类别" %}</th>
+                    <th>{% trans "物品编号" %}</th>
+                    <th>{% trans "名称" %}</th>
+                    <th>{% trans "数量/金额" %}</th>
+                    <th>{% trans "单位" %}</th>
+                    <th>{% trans "口径" %}</th>
+                    <th>{% trans "排放(kg CO₂e)" %}</th>
+                    <th>{% trans "状态" %}</th>
+                    <th>{% trans "操作" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.item.get_category_display }}</td>
+                    <td style="font-weight:500;">{{ r.item.code }}</td>
+                    <td>{{ r.item.name }}</td>
+                    <td class="hk-num">{{ r.quantity|floatformat:2 }}</td>
+                    <td class="hk-muted">{{ r.entry_unit|default:r.item.unit }}</td>
+                    <td>{{ r.get_record_type_display }}</td>
+                    <td class="hk-num">{{ r.emission|floatformat:4 }}</td>
+                    <td><span class="hk-badge hk-badge-green">{% trans "正常" %}</span></td>
+                    <td>
+                        <form method="post" action="{% url 'housekeeping_record_delete' r.pk %}" class="d-inline"
+                              onsubmit="return confirm('{% trans "确认删除该记录？" %}')">
+                            {% csrf_token %}
+                            <button type="submit" class="action-icon-danger"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9" class="text-center hk-muted py-5">{% trans "本月暂无记录，点击「录入记录」或「导入」开始" %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 录入记录 modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius:14px;">
+            <form method="post" action="{% url 'housekeeping_record_add' %}">
+                {% csrf_token %}
+                <input type="hidden" name="report_id" value="{{ report.id }}">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold">{% trans "录入月度记录" %}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "物品" %} <span class="text-danger">*</span></label>
+                    <select name="item_id" class="form-select hk-input mb-3" required>
+                        <option value="">{% trans "选择物品" %}</option>
+                        {% for i in items %}
+                        <option value="{{ i.id }}">{{ i.code }} · {{ i.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "当月数量或金额" %} <span class="text-danger">*</span></label>
+                            <input type="number" step="any" min="0" name="quantity" class="form-control hk-input" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "录入单位" %}</label>
+                            <input type="text" name="entry_unit" class="form-control hk-input">
+                        </div>
+                    </div>
+                    <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "数据口径" %}</label>
+                    <select name="record_type" class="form-select hk-input mb-3">
+                        {% for key, label in record_type_choices %}
+                        <option value="{{ key }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "数据来源说明" %}</label>
+                    <input type="text" name="source_note" class="form-control hk-input mb-3">
+                    <label class="form-label fw-semibold" style="font-size:13.5px;">{% trans "备注" %}</label>
+                    <input type="text" name="special_note" class="form-control hk-input">
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="hk-btn-outline" data-bs-dismiss="modal">{% trans "取消" %}</button>
+                    <button type="submit" class="hk-btn-primary">{% trans "保存" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 批量粘贴 modal -->
+<div class="modal fade" id="batchModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius:14px;">
+            <form method="post" action="{% url 'housekeeping_monthly_batch' %}">
+                {% csrf_token %}
+                <input type="hidden" name="report_id" value="{{ report.id }}">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold">{% trans "批量粘贴" %}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="hk-muted" style="font-size:12.5px;">{% trans "每行一条：物品编号 数量 [备注]，Tab、逗号或空格分隔" %}</p>
+                    <textarea name="batch_text" rows="8" class="form-control hk-input" style="font-family:monospace; font-size:13px;"
+                        placeholder="AMEN-001	53.4&#10;DAILY-004	2848"></textarea>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="hk-btn-outline" data-bs-dismiss="modal">{% trans "取消" %}</button>
+                    <button type="submit" class="hk-btn-primary">{% trans "保存" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- ==================== 年度总览 ==================== -->
+<div class="hk-card p-3 mb-3">
+    <form method="get" class="d-flex align-items-end gap-3 flex-wrap">
+        <input type="hidden" name="tab" value="overview">
+        <div>
+            <label class="hk-label">{% trans "年份" %}</label>
+            <select name="year" class="form-select hk-input" style="width:110px;" onchange="this.form.submit()">
+                {% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{% blocktrans %}{{ y }}年{% endblocktrans %}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="hk-label">{% trans "类别" %}</label>
+            <select name="ov_category" class="form-select hk-input" style="width:150px;" onchange="this.form.submit()">
+                <option value="">{% trans "全部类别" %}</option>
+                {% for key, label in category_choices %}
+                <option value="{{ key }}" {% if ov_category == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="flex-grow-1" style="min-width:180px;">
+            <label class="hk-label">{% trans "搜索物品" %}</label>
+            <div class="position-relative">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#5e7278;pointer-events:none;"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                <input type="text" name="ov_q" value="{{ ov_q }}" class="form-control hk-input" style="padding-left:32px;" placeholder="{% trans '名称或编号' %}"
+                       oninput="clearTimeout(window._ovq);window._ovq=setTimeout(()=>this.form.submit(),600)">
+            </div>
+        </div>
+        <div>
+            <label class="hk-label">{% trans "视图" %}</label>
+            <div class="hk-seg">
+                <a href="?tab=overview&year={{ year }}&ov_category={{ ov_category }}&ov_q={{ ov_q }}&view=emission{% if ov_quarter %}&quarter=1{% endif %}"
+                   class="{% if ov_view == 'emission' %}active{% endif %}">{% trans "碳排放量" %}</a>
+                <a href="?tab=overview&year={{ year }}&ov_category={{ ov_category }}&ov_q={{ ov_q }}&view=quantity{% if ov_quarter %}&quarter=1{% endif %}"
+                   class="{% if ov_view == 'quantity' %}active{% endif %}">{% trans "消耗量" %}</a>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" name="quarter" value="1" {% if ov_quarter %}checked{% endif %}
+                       onchange="this.form.submit()" id="ovQuarterSwitch" style="width:44px; height:24px; cursor:pointer;">
+            </div>
+            <label for="ovQuarterSwitch" style="font-size:14px; font-weight:500; line-height:1.25; color:#064b39; cursor:pointer;">{% trans "季度合计" %}</label>
+        </div>
+    </form>
+    <hr class="mt-3 mb-3" style="border-color:#d6e1de; opacity:1; border-top-width:1px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex gap-2">
+            <button type="button" class="hk-btn-outline hk-btn-sm" id="expandAll"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg>{% trans "全部展开" %}</button>
+            <button type="button" class="hk-btn-outline hk-btn-sm" id="collapseAll"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"/><path d="M9 9l-6-6m6 6V4.2M9 9H4.2"/></svg>{% trans "全部收起" %}</button>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'housekeeping_annual_export' %}?year={{ year }}&view={{ ov_view }}&fmt=excel" class="hk-btn-outline hk-btn-sm text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>{% trans "导出 Excel" %}</a>
+            <a href="{% url 'housekeeping_annual_export' %}?year={{ year }}&view={{ ov_view }}&fmt=csv" class="hk-btn-outline hk-btn-sm text-decoration-none"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>{% trans "导出 CSV" %}</a>
+        </div>
+    </div>
+</div>
+
+<div class="mb-2 hk-muted" style="font-size:12.5px;">
+    {% blocktrans %}年度累计：已确认 {{ confirmed_month_count }}/12 个月{% endblocktrans %}
+    {% for q in quarter_stats %}&nbsp;&nbsp;{{ q.label }}：{% trans "已确认" %} {{ q.confirmed }}/{{ q.total }} {% trans "个月" %}{% endfor %}
+    <br>{% trans "草稿月份不计入正式汇总，可点击跳转月度录入编辑" %}
+</div>
+
+<div class="hk-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table hk-table" style="font-size:13px;">
+            <thead>
+                <tr>
+                    <th style="min-width:170px;">{% trans "类别 / 物品名称" %}</th>
+                    <th style="min-width:110px;">{% trans "规格" %}</th>
+                    <th>{% trans "单位" %}</th>
+                    {% for h in col_headers %}
+                    <th class="text-end" style="min-width:72px;">
+                        {% if h.type == 'month' %}
+                        {{ h.month }}{% trans "月" %}
+                        <div style="font-size:10px; color:#5e7278; font-weight:400;">
+                            <span class="hk-dot hk-dot-{{ h.status }}"></span>{{ h.status_label }}
+                        </div>
+                        {% else %}
+                        Q{{ h.quarter }}
+                        <div style="font-size:10.5px; color:#6b7280; font-weight:400;">{% trans "合计" %}</div>
+                        {% endif %}
+                    </th>
+                    {% endfor %}
+                    <th class="text-end" style="min-width:86px; background:#eef6f0;">{% trans "年度累计" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in annual_groups %}
+                <tr class="hk-cat-row" data-cat="ov-{{ g.key }}" style="cursor:pointer;">
+                    <td colspan="3" class="py-2" style="font-weight:600; font-size:13.5px;">
+                        <i class="bi bi-chevron-down me-1 hk-ov-caret" data-cat="ov-{{ g.key }}"></i>{{ g.label }}
+                        <span class="hk-muted fw-normal">({{ g.rows|length }})</span>
+                    </td>
+                    {% for c in g.cells %}
+                    <td class="text-end hk-num" style="background:#f6faf7; font-weight:600;">
+                        {% if c.state == 'value' %}{{ c.v|floatformat:2 }}
+                        {% elif c.state == 'pending' %}<span class="hk-pending">{% trans "待补充" %}</span>
+                        {% elif c.state == 'draft' %}<span class="hk-muted" style="font-weight:400;">{% trans "草稿" %}</span>
+                        {% elif c.state == 'not_yet' %}<span class="hk-muted" style="font-weight:400; opacity:.6;">{% trans "未到期" %}</span>
+                        {% else %}<span class="hk-na">—</span>{% endif %}
+                    </td>
+                    {% endfor %}
+                    <td class="text-end hk-num" style="background:#e6f2ea; font-weight:700;">{{ g.total|floatformat:2 }}</td>
+                </tr>
+                {% for r in g.rows %}
+                <tr class="hk-ov-item ov-{{ g.key }}">
+                    <td>
+                        <div class="fw-semibold" style="font-size:13px;">{{ r.item.name }}</div>
+                        <div class="hk-muted" style="font-size:11.5px;">{{ r.item.code }}</div>
+                    </td>
+                    <td class="hk-muted">{{ r.item.spec }}</td>
+                    <td class="hk-muted">{{ r.item.unit }}</td>
+                    {% for c in r.cells %}
+                    <td class="text-end hk-num">
+                        {% if c.state == 'value' %}{{ c.v|floatformat:2 }}
+                        {% elif c.state == 'pending' %}<span class="hk-pending" style="font-size:12px;">{% trans "待补充" %}</span>
+                        {% elif c.state == 'draft' %}<span class="hk-muted" style="font-size:12px;">{% trans "草稿" %}</span>
+                        {% elif c.state == 'not_yet' %}<span class="hk-muted" style="font-size:12px; opacity:.6;">{% trans "未到期" %}</span>
+                        {% else %}<span class="hk-na">—</span>{% endif %}
+                    </td>
+                    {% endfor %}
+                    <td class="text-end hk-num fw-semibold" style="background:#f6faf7;">{{ r.total|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+                {% endfor %}
+                <tr style="background:#eef6f0; font-weight:700;">
+                    <td colspan="3">{% trans "全部类别总计" %}</td>
+                    {% for c in grand_cells %}
+                    <td class="text-end hk-num">
+                        {% if c.state == 'value' %}{{ c.v|floatformat:2 }}
+                        {% else %}<span class="hk-na">—</span>{% endif %}
+                    </td>
+                    {% endfor %}
+                    <td class="text-end hk-num">{{ grand_total|floatformat:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="p-3 hk-muted border-top" style="font-size:12px; background:#fafbfa;">
+        {% trans "单位" %}：{% if ov_view == 'emission' %}kg CO₂e{% else %}{% trans "物品核算单位" %}{% endif %}。{% trans "「待补充」表示该月已确认但缺少该物品记录，「—」表示该月未确认归档。" %}
+    </div>
+</div>
+
+<script>
+(function () {
+    function setAll(open) {
+        document.querySelectorAll('.hk-cat-row').forEach(function (row) {
+            var key = row.dataset.cat;
+            document.querySelectorAll('.hk-ov-item.' + key).forEach(function (r) {
+                r.style.display = open ? '' : 'none';
+            });
+            row.querySelector('.hk-ov-caret').className =
+                'bi me-1 hk-ov-caret ' + (open ? 'bi-chevron-down' : 'bi-chevron-right');
+            row.dataset.open = open ? '1' : '0';
+        });
+    }
+    document.querySelectorAll('.hk-cat-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+            var open = row.dataset.open !== '0';
+            var key = row.dataset.cat;
+            document.querySelectorAll('.hk-ov-item.' + key).forEach(function (r) {
+                r.style.display = open ? 'none' : '';
+            });
+            row.querySelector('.hk-ov-caret').className =
+                'bi me-1 hk-ov-caret ' + (open ? 'bi-chevron-right' : 'bi-chevron-down');
+            row.dataset.open = open ? '0' : '1';
+        });
+    });
+    var e = document.getElementById('expandAll'), c = document.getElementById('collapseAll');
+    if (e) e.addEventListener('click', function () { setAll(true); });
+    if (c) c.addEventListener('click', function () { setAll(false); });
+})();
+</script>
+{% endif %}
+{% endblock %}

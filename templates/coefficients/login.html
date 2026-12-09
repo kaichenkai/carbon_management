@@ -15,8 +15,8 @@
     
     <style>
         :root {
-            --primary-color: #2ecc71;
-            --secondary-color: #27ae60;
+            --primary-color: #277c61;
+            --secondary-color: #064b39;
         }
         
         body {
@@ -37,7 +37,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%232ecc71" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23277c61" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
             background-size: cover;
             background-position: bottom;
         }
@@ -56,7 +56,7 @@
             border-radius: 24px;
             padding: 48px 40px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-            border: 1px solid #e0e0e0;
+            border: 1px solid #d6e1de;
         }
         
         .login-header {
@@ -65,7 +65,7 @@
             gap: 16px;
             margin-bottom: 40px;
             padding-bottom: 24px;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #d6e1de;
         }
         
         .login-icon {
@@ -76,7 +76,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.25);
+            box-shadow: 0 4px 12px rgba(39, 124, 97, 0.25);
             overflow: hidden;
         }
         
@@ -93,13 +93,13 @@
         .login-title {
             font-size: 24px;
             font-weight: 700;
-            color: #1a1a1a;
+            color: #064b39;
             margin-bottom: 6px;
             line-height: 1.2;
         }
         
         .login-subtitle {
-            color: #666;
+            color: #5e7278;
             font-size: 13px;
             line-height: 1.4;
         }
@@ -112,7 +112,7 @@
         
         .form-control, .form-select {
             border-radius: 12px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #d6e1de;
             padding: 12px 16px;
             font-size: 15px;
             transition: all 0.3s;
@@ -120,15 +120,15 @@
         
         .form-control:focus, .form-select:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(46, 204, 113, 0.15);
+            box-shadow: 0 0 0 0.2rem rgba(39, 124, 97, 0.15);
         }
         
         .input-group-text {
             background: transparent;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #d6e1de;
             border-right: none;
             border-radius: 12px 0 0 12px;
-            color: #666;
+            color: #5e7278;
         }
         
         .input-group .form-control {
@@ -155,7 +155,7 @@
         
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(46, 204, 113, 0.4);
+            box-shadow: 0 8px 24px rgba(39, 124, 97, 0.35);
         }
         
         .btn-login:disabled {
@@ -177,7 +177,7 @@
         
         .language-switcher button {
             background: rgba(255, 255, 255, 0.95);
-            border: 1.5px solid rgba(46, 204, 113, 0.3);
+            border: 1.5px solid rgba(39, 124, 97, 0.3);
             color: var(--primary-color);
             padding: 8px 16px;
             border-radius: 20px;
@@ -194,7 +194,7 @@
             background: rgba(255, 255, 255, 1);
             border-color: var(--primary-color);
             transform: translateY(-2px);
-            box-shadow: 0 2px 8px rgba(46, 204, 113, 0.2);
+            box-shadow: 0 2px 8px rgba(39, 124, 97, 0.2);
         }
         
         .language-switcher button i {
@@ -206,6 +206,12 @@
             border: none;
             padding: 12px 16px;
             margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: rgba(39, 124, 97, 0.1);
+            color: #064b39;
+            border: 1px solid rgba(39, 124, 97, 0.25);
         }
         
         .remember-me {
@@ -233,7 +239,7 @@
         <div class="login-card">
             <div class="login-header">
                 <div class="login-icon">
-                    <img src="{% static 'images/leaf-icon.svg' %}" alt="Leaf Icon">
+                    <img src="{% static 'images/leaf-icon.svg' %}?v=2" alt="Leaf Icon">
                 </div>
                 <div class="login-header-text">
                     <h1 class="login-title">{% trans "酒店碳排放管理平台" %}</h1>

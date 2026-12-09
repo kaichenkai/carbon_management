@@ -1,0 +1,24 @@
+{% extends 'housekeeping/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "导入物品" %} - {% trans "碳排放管理系统" %}{% endblock %}
+
+{% block hk_content %}
+<div style="max-width: 640px;">
+    <h4 class="mb-3 fw-bold"><i class="bi bi-upload"></i> {% trans "批量导入客房物品" %}</h4>
+    <div class="hk-card p-4">
+        <p class="hk-muted small">{% trans "支持 Excel (.xlsx, .xls) 格式；编号相同的记录将更新，否则新增。" %}</p>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <input type="file" class="form-control hk-input" name="file" accept=".xlsx,.xls" required>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn hk-btn-primary px-4"><i class="bi bi-upload"></i> {% trans "导入" %}</button>
+                <a href="{% url 'housekeeping_item_template' %}" class="btn hk-btn-outline">{% trans "下载模板" %}</a>
+                <a href="{% url 'housekeeping_item_list' %}" class="btn hk-btn-outline">{% trans "返回" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

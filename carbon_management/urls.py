@@ -25,6 +25,7 @@ urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
     path('dashboard/', include('dashboard.urls')),
     path('data-entry/', include('data_entry.urls')),
+    path('housekeeping/', include('housekeeping.urls')),
     path('', include('coefficients.urls')),
 ]
 

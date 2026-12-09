@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'coefficients',
     'data_entry',
     'dashboard',
+    'housekeeping',
 ]
 
 MIDDLEWARE = [

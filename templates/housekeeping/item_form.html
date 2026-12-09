@@ -1,0 +1,68 @@
+{% extends 'housekeeping/base.html' %}
+{% load i18n %}
+
+{% block title %}{% if item %}{% trans "编辑物品" %}{% else %}{% trans "新增物品" %}{% endif %} - {% trans "碳排放管理系统" %}{% endblock %}
+
+{% block hk_content %}
+<div style="max-width: 720px;">
+    <h4 class="mb-3 fw-bold">{% if item %}{% trans "编辑物品" %}{% else %}{% trans "新增物品" %}{% endif %}</h4>
+    <div class="hk-card p-4">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "物品编号" %} <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control hk-input" name="code" value="{{ item.code|default:'' }}" required placeholder="AMEN-001">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "类别" %} <span class="text-danger">*</span></label>
+                    <select class="form-select hk-input" name="category" required>
+                        {% for key, label in category_choices %}
+                        <option value="{{ key }}" {% if item and item.category == key %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "名称" %} <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control hk-input" name="name" value="{{ item.name|default:'' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "名称(英文)" %}</label>
+                    <input type="text" class="form-control hk-input" name="name_en" value="{{ item.name_en|default:'' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">{% trans "核算单位" %} <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control hk-input" name="unit" value="{{ item.unit|default:'' }}" required placeholder="L / 件 / KG">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">{% trans "默认系数" %} <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control hk-input" name="coefficient" value="{{ item.coefficient|default:'' }}" step="0.000001" min="0" required>
+                    <div class="form-text">kg CO₂e / {% trans "核算单位" %}</div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">{% trans "单房方式" %}</label>
+                    <select class="form-select hk-input" name="method">
+                        {% for key, label in method_choices %}
+                        <option value="{{ key }}" {% if item and item.method == key %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">{% trans "特殊备注" %}</label>
+                    <textarea class="form-control hk-input" name="special_note" rows="2">{{ item.special_note|default:'' }}</textarea>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="is_active" id="is_active" {% if not item or item.is_active %}checked{% endif %}>
+                        <label class="form-check-label" for="is_active">{% trans "启用" %}</label>
+                    </div>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn hk-btn-primary px-4"><i class="bi bi-check-lg"></i> {% trans "保存" %}</button>
+                    <a href="{% url 'housekeeping_item_list' %}" class="btn hk-btn-outline">{% trans "返回" %}</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

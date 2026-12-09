@@ -4,9 +4,9 @@
 {% block title %}{% trans "数据定制" %} - {% trans "碳排放管理系统" %}{% endblock %}
 
 {% block content %}
-<div class="container-fluid mt-4">
-    <div class="row mb-4">
-        <div class="col-md-3 mb-3">
+<div class="container-fluid mt-4 px-0">
+    <div class="row g-2 mb-3">
+        <div class="col-md-3">
             <a href="{% url 'dashboard' %}" class="text-decoration-none">
                 <div class="card h-100 border-info shadow-sm" style="border-width: 2px; background-color: #f8f9fa; opacity: 0.6;">
                     <div class="card-body">
@@ -19,7 +19,7 @@
                 </div>
             </a>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-md-3">
             <div class="card h-100 border-primary shadow" style="border-width: 3px; background-color: #f8f9fa;">
                 <div class="card-body">
                     <h4 class="card-title mb-2">
@@ -32,7 +32,7 @@
         </div>
     </div>
 
-    <div class="card mb-4 shadow-sm">
+    <div class="card mb-3 shadow-sm">
         <div class="card-header bg-white">
             <h5 class="mb-0"><i class="bi bi-sliders"></i> {% trans "定制条件" %}</h5>
         </div>

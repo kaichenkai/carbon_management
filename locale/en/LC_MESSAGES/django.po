@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-15 17:03+0800\n"
+"POT-Creation-Date: 2026-12-05 00:07+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,1510 +17,1283 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: coefficients/admin.py:21
 msgid "额外信息"
 msgstr "Additional Info"
 
-#: coefficients/apps.py:8 templates/base.html:225
-#: templates/coefficients/coefficient_form.html:19
-#: templates/coefficients/coefficient_import.html:14
-#: templates/coefficients/coefficient_list.html:4
-#: templates/coefficients/dashboard.html:44
 msgid "系数管理"
-msgstr "Coefficient Management"
+msgstr "Coefficients"
 
-#: coefficients/forms.py:12 coefficients/models.py:9
-#: templates/coefficients/dashboard.html:27
 msgid "酒店代码"
 msgstr "Hotel Code"
 
-#: coefficients/forms.py:20 templates/coefficients/dashboard.html:24
-#: templates/coefficients/profile.html:27
 msgid "用户名"
 msgstr "Username"
 
-#: coefficients/forms.py:23
 msgid "请输入用户名"
 msgstr "Please enter username"
 
-#: coefficients/forms.py:29
 msgid "密码"
 msgstr "Password"
 
-#: coefficients/forms.py:32
 msgid "请输入密码"
 msgstr "Please enter password"
 
-#: coefficients/forms.py:37
 msgid "记住我"
 msgstr "Remember Me"
 
-#: coefficients/forms.py:49 coefficients/models.py:51 coefficients/models.py:90
-#: coefficients/views.py:302 coefficients/views.py:358 dashboard/views.py:306
-#: data_entry/forms.py:14 data_entry/models.py:27 data_entry/views.py:748
-#: templates/coefficients/coefficient_list.html:131
-#: templates/dashboard/dashboard.html:64
-#: templates/dashboard/data_customization.html:70
-#: templates/data_entry/consumption_list.html:249
-#: templates/data_entry/import_form.html:32
 msgid "一级分类"
 msgstr "Level 1 Category"
 
-#: coefficients/forms.py:59 coefficients/models.py:52 coefficients/models.py:97
-#: coefficients/views.py:302 coefficients/views.py:358 dashboard/views.py:310
-#: data_entry/forms.py:25 data_entry/models.py:34 data_entry/views.py:749
-#: templates/coefficients/coefficient_list.html:148
-#: templates/dashboard/dashboard.html:75
-#: templates/dashboard/data_customization.html:79
-#: templates/data_entry/consumption_list.html:266
-#: templates/data_entry/import_form.html:33
 msgid "二级分类"
 msgstr "Level 2 Category"
 
-#: coefficients/forms.py:83
 msgid "产品举例（可选）"
 msgstr "Product Examples (Optional)"
 
-#: coefficients/forms.py:128 data_entry/forms.py:187 data_entry/forms.py:250
-#: templates/dashboard/dashboard.html:87
 msgid "搜索"
 msgstr "Search"
 
-#: coefficients/forms.py:131
 msgid "搜索分类或产品举例..."
 msgstr "Search category or product examples..."
 
-#: coefficients/migrations/0002_emissioncoefficient_department.py:19
-#: coefficients/migrations/0003_alter_emissioncoefficient_department.py:36
-#: data_entry/models.py:9
 msgid "生产部"
 msgstr "Production"
 
-#: coefficients/migrations/0002_emissioncoefficient_department.py:20
-#: coefficients/migrations/0003_alter_emissioncoefficient_department.py:37
-#: data_entry/models.py:10
 msgid "研发部"
 msgstr "R&D"
 
-#: coefficients/migrations/0002_emissioncoefficient_department.py:21
-#: coefficients/migrations/0003_alter_emissioncoefficient_department.py:38
-#: data_entry/models.py:11
 msgid "行政部"
 msgstr "Administration"
 
-#: coefficients/migrations/0002_emissioncoefficient_department.py:22
-#: coefficients/migrations/0003_alter_emissioncoefficient_department.py:39
-#: data_entry/models.py:12
 msgid "后勤部"
 msgstr "Logistics"
 
-#: coefficients/migrations/0002_emissioncoefficient_department.py:26
-#: coefficients/migrations/0003_alter_emissioncoefficient_department.py:42
 msgid "部门名称"
 msgstr "Department Name"
 
-#: coefficients/models.py:10
 msgid "酒店名称"
 msgstr "Hotel Name"
 
-#: coefficients/models.py:11
 msgid "酒店名称(英文)"
 msgstr "Hotel Name (English)"
 
-#: coefficients/models.py:12 coefficients/models.py:66
-#: coefficients/models.py:104 data_entry/models.py:73 data_entry/models.py:157
-#: data_entry/models.py:211 data_entry/views.py:755
 msgid "创建时间"
 msgstr "Created At"
 
-#: coefficients/models.py:13 coefficients/models.py:67 data_entry/models.py:74
-#: data_entry/models.py:158 data_entry/models.py:212
-#: templates/data_entry/consumer_list.html:208
 msgid "更新时间"
 msgstr "Updated At"
 
-#: coefficients/models.py:14
 msgid "是否启用"
 msgstr "Is Active"
 
-#: coefficients/models.py:17 coefficients/models.py:18
-#: templates/coefficients/dashboard.html:26
 msgid "酒店"
 msgstr "Hotel"
 
-#: coefficients/models.py:32 templates/coefficients/profile.html:58
 msgid "所属酒店"
 msgstr "Hotel"
 
-#: coefficients/models.py:35 templates/coefficients/dashboard.html:30
-#: templates/coefficients/profile.html:48
 msgid "岗位"
 msgstr "Position"
 
-#: coefficients/models.py:36 templates/coefficients/profile.html:53
 msgid "电话"
 msgstr "Phone"
 
-#: coefficients/models.py:37
 msgid "是否审批通过"
 msgstr "Is Approved"
 
-#: coefficients/models.py:38
 msgid "可管理系数"
 msgstr "Can Manage Coefficients"
 
-#: coefficients/models.py:41 coefficients/models.py:42
 msgid "用户"
 msgstr "User"
 
-#: coefficients/models.py:55
 msgid "分类名称"
 msgstr "Category Name"
 
-#: coefficients/models.py:56
 msgid "分类名称(英文)"
 msgstr "Category Name (English)"
 
-#: coefficients/models.py:57
 msgid "分类级别"
 msgstr "Category Level"
 
-#: coefficients/models.py:63
 msgid "父级分类"
 msgstr "Parent Category"
 
-#: coefficients/models.py:70 coefficients/models.py:71
 msgid "排放分类"
 msgstr "Emission Category"
 
-#: coefficients/models.py:83
 msgid "KG"
 msgstr "KG"
 
-#: coefficients/models.py:84
 msgid "L"
 msgstr "L"
 
-#: coefficients/models.py:101 coefficients/views.py:303
-#: coefficients/views.py:359 templates/coefficients/coefficient_list.html:163
-#: templates/data_entry/consumption_form.html:125
 msgid "单位"
 msgstr "Unit"
 
-#: coefficients/models.py:102 coefficients/models.py:115
-#: coefficients/models.py:116 coefficients/views.py:303
-#: coefficients/views.py:359 data_entry/models.py:41 data_entry/views.py:750
-#: templates/coefficients/coefficient_list.html:167
-#: templates/data_entry/consumption_list.html:281
 msgid "碳排放系数"
 msgstr "Emission Coefficient"
 
-#: coefficients/models.py:103 data_entry/models.py:70 data_entry/views.py:754
-#: templates/data_entry/consumer_import_form.html:30
-#: templates/data_entry/consumer_list.html:209
-#: templates/data_entry/consumption_list.html:317
 msgid "特殊备注"
 msgstr "Special Notes"
 
-#: coefficients/models.py:105 coefficients/views.py:303
-#: templates/coefficients/coefficient_list.html:184
 msgid "最后更新"
 msgstr "Last Updated"
 
-#: coefficients/models.py:111
 msgid "更新人"
 msgstr "Updated By"
 
-#: coefficients/views.py:32
 msgid "您的账号尚未通过审批，请联系管理员"
 msgstr ""
-"Your account has not been approved yet, please contact the administrator"
+"Your account has not been approved yet. Please contact the administrator."
 
-#: coefficients/views.py:46
 msgid "登录成功！"
 msgstr "Login successful!"
 
-#: coefficients/views.py:49
 msgid "用户名或密码错误"
 msgstr "Incorrect username or password"
 
-#: coefficients/views.py:59
 msgid "您已成功退出登录"
 msgstr "You have successfully logged out"
 
-#: coefficients/views.py:85
 msgid "个人信息更新成功！"
 msgstr "Profile updated successfully!"
 
-#: coefficients/views.py:212
 msgid "系数添加成功！"
 msgstr "Coefficient added successfully!"
 
-#: coefficients/views.py:241
 msgid "系数更新成功！"
 msgstr "Coefficient updated successfully!"
 
-#: coefficients/views.py:267
 msgid "系数删除成功！"
 msgstr "Coefficient deleted successfully!"
 
-#: coefficients/views.py:298 coefficients/views.py:338
 msgid "碳排放系数库"
 msgstr "Carbon Emission Coefficient Database"
 
-#: coefficients/views.py:303 coefficients/views.py:359
-#: templates/coefficients/coefficient_confirm_delete.html:33
-#: templates/coefficients/coefficient_form.html:91
-#: templates/coefficients/coefficient_list.html:198
 msgid "产品举例"
 msgstr "Product Examples"
 
-#: coefficients/views.py:401
 msgid "碳排放系数导入模板"
 msgstr "Carbon_Coefficient_Import_Template"
 
-#: coefficients/views.py:473 data_entry/views.py:993
 #, python-format
 msgid "成功导入 %(count)s 条记录"
 msgstr "Successfully imported %(count)s records"
 
-#: coefficients/views.py:475
 #, python-format
 msgid "失败 %(count)s 条记录"
 msgstr "Failed %(count)s records"
 
-#: coefficients/views.py:480
 #, python-format
 msgid "文件处理失败: %(error)s"
 msgstr "File processing failed: %(error)s"
 
-#: dashboard/views.py:314 data_entry/models.py:21 data_entry/models.py:136
-#: data_entry/views.py:743 templates/dashboard/dashboard.html:55
-#: templates/dashboard/data_customization.html:61
-#: templates/data_entry/consumer_import_form.html:27
-#: templates/data_entry/consumer_list.html:141
-#: templates/data_entry/consumption_list.html:164
-#: templates/data_entry/import_form.html:27
 msgid "餐厅"
 msgstr "Restaurant"
 
-#: dashboard/views.py:318 data_entry/forms.py:36 data_entry/models.py:39
-#: data_entry/views.py:745 templates/data_entry/consumption_form.html:119
-#: templates/data_entry/consumption_list.html:199
-#: templates/data_entry/import_form.html:29
 msgid "产品名称"
 msgstr "Product Name"
 
-#: dashboard/views.py:324 data_entry/models.py:54 data_entry/views.py:752
-#: templates/dashboard/dashboard.html:373
-#: templates/dashboard/dashboard.html:429
-#: templates/data_entry/consumption_form.html:176
-#: templates/data_entry/consumption_list.html:302
 msgid "碳排放量(kgCO2e)"
 msgstr "Carbon Emission (kgCO2e)"
 
-#: dashboard/views.py:329 data_entry/models.py:48 data_entry/views.py:751
-#: templates/data_entry/import_form.html:34
 msgid "消耗数量"
 msgstr "Consumption Quantity"
 
-#: dashboard/views.py:334
 msgid "记录数"
 msgstr "Record Count"
 
-#: dashboard/views.py:339
 msgid "总成本(HK$)"
 msgstr "Total Cost (HK$)"
 
-#: dashboard/views.py:379 dashboard/views.py:380
 msgid "未分类"
 msgstr "Uncategorized"
 
-#: data_entry/forms.py:40
 msgid "输入产品名称"
 msgstr "Enter product name"
 
-#: data_entry/forms.py:56 data_entry/forms.py:207
 msgid "输入餐厅名称"
 msgstr "Enter restaurant name"
 
-#: data_entry/forms.py:60
 msgid "输入产品编码"
 msgstr "Enter product code"
 
-#: data_entry/forms.py:74
 msgid "输入消耗数量"
 msgstr "Enter consumption quantity"
 
-#: data_entry/forms.py:80
 msgid "输入成本（可选）"
 msgstr "Enter cost (optional)"
 
-#: data_entry/forms.py:85 data_entry/forms.py:221
 msgid "备注信息（可选）"
 msgstr "Notes (optional)"
 
-#: data_entry/forms.py:113
 msgid "二级分类必须属于所选的一级分类"
 msgstr "Level 2 category must belong to the selected Level 1 category"
 
-#: data_entry/forms.py:128
 msgid "产品编号不存在或与所选分类不匹配"
 msgstr "Product code does not exist or does not match the selected categories"
 
-#: data_entry/forms.py:135
 msgid "订单日期不能是未来日期"
 msgstr "Order date cannot be in the future"
 
-#: data_entry/forms.py:156 data_entry/forms.py:262
-#: templates/coefficients/coefficient_import.html:52
 msgid "选择文件"
 msgstr "Choose File"
 
-#: data_entry/forms.py:162 data_entry/forms.py:268
-#: templates/data_entry/consumer_import_form.html:23
-#: templates/data_entry/import_form.html:23
 msgid "支持 Excel (.xlsx, .xls) 和 CSV (.csv) 格式"
 msgstr "Supports Excel (.xlsx, .xls) and CSV (.csv) formats"
 
-#: data_entry/forms.py:169 data_entry/forms.py:275
 msgid "请选择要导入的文件"
 msgstr "Please select a file to import"
 
-#: data_entry/forms.py:174 data_entry/forms.py:280
 msgid "文件格式不支持，请上传 Excel 或 CSV 文件"
 msgstr "File format not supported, please upload Excel or CSV file"
 
-#: data_entry/forms.py:178 data_entry/forms.py:284
 msgid "文件大小不能超过 10MB"
 msgstr "File size cannot exceed 10MB"
 
-#: data_entry/forms.py:190
 msgid "搜索产品编码或产品名称..."
 msgstr "Search by product code or product name..."
 
-#: data_entry/forms.py:216
 msgid "输入消费者人数"
 msgstr "Enter consumer count"
 
-#: data_entry/forms.py:236
 msgid "进店日期不能是未来日期"
 msgstr "Check-in date cannot be in the future"
 
-#: data_entry/forms.py:241 templates/data_entry/consumer_form.html:149
 msgid "消费者人数不能为负数"
 msgstr "Consumer count cannot be negative"
 
-#: data_entry/forms.py:253
 msgid "搜索餐厅..."
 msgstr "Search restaurant..."
 
-#: data_entry/models.py:13
 msgid "F&B"
 msgstr "F&B"
 
-#: data_entry/models.py:38 data_entry/views.py:744
-#: templates/data_entry/consumption_list.html:181
-#: templates/data_entry/import_form.html:28
 msgid "产品编码"
 msgstr "Product Code"
 
-#: data_entry/models.py:40
 msgid "产品单位"
 msgstr "Product Unit"
 
-#: data_entry/models.py:44 data_entry/views.py:746
-#: templates/data_entry/consumer_import_form.html:28
-#: templates/data_entry/consumption_list.html:216
-#: templates/data_entry/import_form.html:30
 msgid "订单日期"
 msgstr "Order Date"
 
-#: data_entry/models.py:45 data_entry/views.py:747
-#: templates/data_entry/consumption_list.html:233
-#: templates/data_entry/import_form.html:31
 msgid "消耗时间"
 msgstr "Consumption Time"
 
-#: data_entry/models.py:62
 msgid "成本(HK$)"
 msgstr "Cost (HK$)"
 
-#: data_entry/models.py:77 data_entry/models.py:78
-#: templates/data_entry/consumer_list.html:62
-#: templates/data_entry/consumption_list.html:4
-#: templates/data_entry/consumption_list.html:82
 msgid "物料消耗记录"
 msgstr "Material Consumption Records"
 
-#: data_entry/models.py:139 templates/data_entry/consumer_list.html:159
 msgid "进店日期"
 msgstr "Check-in Date"
 
-#: data_entry/models.py:142 templates/data_entry/consumer_import_form.html:29
-#: templates/data_entry/consumer_list.html:176
 msgid "消费者人数"
 msgstr "Consumer Count"
 
-#: data_entry/models.py:146
 msgid "当日碳排总量(kgCO2e)"
 msgstr "Daily Total Carbon Emission (kgCO2e)"
 
-#: data_entry/models.py:154
 msgid "备注"
 msgstr "Notes"
 
-#: data_entry/models.py:161 data_entry/models.py:162
-#: templates/data_entry/consumer_form.html:27
-#: templates/data_entry/consumer_list.html:4
-#: templates/data_entry/consumer_list.html:75
-#: templates/data_entry/consumption_list.html:95
 msgid "消费者数据"
 msgstr "Consumer Data"
 
-#: data_entry/models.py:197
 msgid "等待中"
 msgstr "Pending"
 
-#: data_entry/models.py:198
 msgid "处理中"
 msgstr "Processing"
 
-#: data_entry/models.py:199
 msgid "完成"
 msgstr "Done"
 
-#: data_entry/models.py:200
 msgid "失败"
 msgstr "Failed"
 
-#: data_entry/models.py:204
 msgid "状态"
 msgstr "Status"
 
-#: data_entry/models.py:205 templates/data_entry/consumer_import_result.html:32
-#: templates/data_entry/import_result.html:32
 msgid "总行数"
 msgstr "Total Rows"
 
-#: data_entry/models.py:206
 msgid "已处理行数"
 msgstr "Processed Rows"
 
-#: data_entry/models.py:207
 msgid "成功数"
 msgstr "Success Count"
 
-#: data_entry/models.py:208 templates/data_entry/consumer_import_result.html:55
-#: templates/data_entry/import_result.html:55
 msgid "错误详情"
 msgstr "Error Details"
 
-#: data_entry/models.py:209 templates/data_entry/consumer_import_result.html:68
-#: templates/data_entry/import_result.html:68
 msgid "错误信息"
 msgstr "Error Message"
 
-#: data_entry/models.py:210
 msgid "错误文件路径"
 msgstr "Error File Path"
 
-#: data_entry/models.py:215 data_entry/models.py:216
 msgid "导入任务"
 msgstr "Import Task"
 
-#: data_entry/views.py:190
 msgid "消耗记录创建成功"
 msgstr "Consumption record created successfully"
 
-#: data_entry/views.py:209
 msgid "消耗记录更新成功"
 msgstr "Consumption record updated successfully"
 
-#: data_entry/views.py:225
 msgid "消耗记录删除成功"
 msgstr "Consumption record deleted successfully"
 
-#: data_entry/views.py:250
 msgid "一级分类不存在"
 msgstr "Level 1 category does not exist"
 
-#: data_entry/views.py:304 data_entry/views.py:1007
 #, python-format
 msgid "文件处理失败：%(error)s"
 msgstr "File processing failed: %(error)s"
 
-#: data_entry/views.py:363
 msgid "失败数据文件不存在，请重新导入后再下载。"
 msgstr "Failed data file not found. Please re-import and try again."
 
-#: data_entry/views.py:415 data_entry/views.py:1031
 #, python-format
 msgid "缺少必需列：%(columns)s"
 msgstr "Missing required columns: %(columns)s"
 
-#: data_entry/views.py:448 data_entry/views.py:1056
 msgid "餐厅不能为空"
 msgstr "Restaurant cannot be empty"
 
-#: data_entry/views.py:459
 #, python-format
 msgid "一级分类 \"%(category)s\" 不存在"
 msgstr "Level 1 category \"%(category)s\" does not exist"
 
-#: data_entry/views.py:467
 #, python-format
 msgid "二级分类 \"%(level2)s\" 不存在或不属于 \"%(level1)s\""
 msgstr ""
-"Level 2 category \"%(level2)s\" does not exist or does not belong to "
-"\"%(level1)s\""
+"Category \"%(level2)s\" does not exist or does not belong to \"%(level1)s\""
 
-#: data_entry/views.py:476
 msgid "产品编码不能为空"
 msgstr "Product code cannot be empty"
 
-#: data_entry/views.py:484
 msgid "未找到匹配的碳排放系数"
 msgstr "No matching emission coefficient found"
 
-#: data_entry/views.py:498 data_entry/views.py:1066
 #, python-format
 msgid "日期格式错误：%(date)s"
 msgstr "Date format error: %(date)s"
 
-#: data_entry/views.py:510
 #, python-format
 msgid "时间格式错误：%(time)s"
 msgstr "Time format error: %(time)s"
 
-#: data_entry/views.py:518
 msgid "消耗数量不能为负数"
 msgstr "Consumption quantity cannot be negative"
 
-#: data_entry/views.py:523
 #, python-format
 msgid "消耗数量格式错误：%(quantity)s"
 msgstr "Consumption quantity format error: %(quantity)s"
 
-#: data_entry/views.py:532
 msgid "重复记录：该餐厅、产品在此日期且消耗数量相同的记录已存在"
 msgstr ""
-"Duplicate record: A record with the same restaurant, product, date and "
+"Duplicate record: a record with the same restaurant, product, date and "
 "quantity already exists"
 
-#: data_entry/views.py:542
 msgid "成本不能为负数"
 msgstr "Cost cannot be negative"
 
-#: data_entry/views.py:547
 #, python-format
 msgid "成本格式错误：%(cost)s"
 msgstr "Cost format error: %(cost)s"
 
-#: data_entry/views.py:576 data_entry/views.py:1117
 #, python-format
 msgid "处理失败：%(error)s"
 msgstr "Processing failed: %(error)s"
 
-#: data_entry/views.py:616
 msgid "导入失败"
 msgstr "Import failed"
 
-#: data_entry/views.py:649
 #, python-format
 msgid "失败数据文件生成失败：%(error)s"
 msgstr "File processing failed: %(error)s"
 
-#: data_entry/views.py:753 templates/data_entry/consumption_list.html:316
 msgid "成本"
 msgstr "Cost"
 
-#: data_entry/views.py:764 data_entry/views.py:767
 msgid "消耗记录"
 msgstr "Consumption Records"
 
-#: data_entry/views.py:909
 msgid "消费者数据创建成功"
 msgstr "Consumer data created successfully"
 
-#: data_entry/views.py:912
 #, python-format
 msgid "创建失败：%(error)s"
 msgstr "Creation failed: %(error)s"
 
-#: data_entry/views.py:931
 msgid "消费者数据更新成功"
 msgstr "Consumer data updated successfully"
 
-#: data_entry/views.py:934
 #, python-format
 msgid "更新失败：%(error)s"
 msgstr "Update failed: %(error)s"
 
-#: data_entry/views.py:949
 msgid "消费者数据删除成功"
 msgstr "Consumer data deleted successfully"
 
-#: data_entry/views.py:966
 #, python-format
 msgid "成功刷新 %(count)s 条记录的碳排放数据"
 msgstr "Successfully refreshed carbon emission data for %(count)s records"
 
-#: data_entry/views.py:968
 #, python-format
 msgid "刷新失败：%(error)s"
 msgstr "Refresh failed: %(error)s"
 
-#: data_entry/views.py:998
 #, python-format
 msgid "失败 %(count)s 条记录，详情见下方"
 msgstr "Failed %(count)s records, see details below"
 
-#: data_entry/views.py:1004
 #, python-format
 msgid "导入失败：%(error)s"
 msgstr "Import failed: %(error)s"
 
-#: data_entry/views.py:1076
 msgid "消费者人数必须大于0"
 msgstr "Consumer count must be greater than 0"
 
-#: data_entry/views.py:1082
 #, python-format
 msgid "消费者人数格式错误：%(count)s"
 msgstr "Consumer count format error: %(count)s"
 
-#: data_entry/views.py:1101
 #, python-format
 msgid "记录已存在（ID: %(id)s）"
 msgstr "Record already exists (ID: %(id)s)"
 
-#: templates/base.html:8 templates/base.html:205
-#: templates/coefficients/coefficient_confirm_delete.html:4
-#: templates/coefficients/coefficient_form.html:5
-#: templates/coefficients/coefficient_import.html:4
-#: templates/coefficients/coefficient_list.html:4
-#: templates/coefficients/dashboard.html:4 templates/coefficients/login.html:8
-#: templates/coefficients/profile.html:4 templates/dashboard/dashboard.html:5
-#: templates/dashboard/data_customization.html:4
-#: templates/data_entry/consumer_form.html:9
-#: templates/data_entry/consumer_import_form.html:4
-#: templates/data_entry/consumer_import_result.html:4
-#: templates/data_entry/consumer_list.html:4
-#: templates/data_entry/consumption_form.html:5
-#: templates/data_entry/consumption_list.html:4
-#: templates/data_entry/import_form.html:4
-#: templates/data_entry/import_progress.html:4
-#: templates/data_entry/import_result.html:4
-msgid "碳排放管理系统"
-msgstr "Carbon Emission Management System"
+msgid "日常清洁耗材"
+msgstr "Daily Cleaning Supplies"
 
-#: templates/base.html:214 templates/coefficients/dashboard.html:4
-#: templates/coefficients/dashboard.html:10
-#: templates/dashboard/dashboard.html:5 templates/dashboard/dashboard.html:15
-#: templates/dashboard/data_customization.html:15
-msgid "数据看板"
-msgstr "Dashboard"
+msgid "客房补充品"
+msgstr "Guest Amenities"
 
-#: templates/base.html:219 templates/coefficients/dashboard.html:60
-msgid "数据录入"
-msgstr "Data Entry"
+msgid "布草洗涤项目"
+msgstr "Linen & Laundry"
 
-#: templates/base.html:247
-msgid "退出"
-msgstr "Logout"
+msgid "周期性物资损耗"
+msgstr "Periodic Material Loss"
 
-#: templates/coefficients/coefficient_confirm_delete.html:4
-msgid "删除系数"
-msgstr "Delete Coefficient"
+msgid "其他物品消耗"
+msgstr "Other Consumption"
 
-#: templates/coefficients/coefficient_confirm_delete.html:14
-#: templates/coefficients/coefficient_confirm_delete.html:47
-msgid "确认删除"
-msgstr "Confirm Delete"
+msgid "直接消耗"
+msgstr "Direct Consumption"
 
-#: templates/coefficients/coefficient_confirm_delete.html:19
-msgid "您确定要删除以下系数吗？此操作不可撤销！"
-msgstr ""
-"Are you sure you want to delete the following coefficient? This action "
-"cannot be undone!"
+msgid "洗涤"
+msgstr "Laundry"
 
-#: templates/coefficients/coefficient_confirm_delete.html:26
-#: templates/data_entry/consumption_form.html:122
-msgid "分类"
+msgid "寿命摊销"
+msgstr "Amortized"
+
+msgid "物品编号"
+msgstr "Item Code"
+
+msgid "名称"
+msgstr "Name"
+
+msgid "名称(英文)"
+msgstr "Name (English)"
+
+msgid "规格"
+msgstr "Spec"
+
+msgid "类别"
 msgstr "Category"
 
-#: templates/coefficients/coefficient_confirm_delete.html:29
-#: templates/data_entry/consumption_form.html:128
+msgid "核算单位"
+msgstr "Accounting Unit"
+
+msgid "默认系数"
+msgstr "Default Coefficient"
+
+msgid "单房方式"
+msgstr "Per-Room Method"
+
+msgid "客房物品"
+msgstr "Room Item"
+
+msgid "房型名称"
+msgstr "Room Type Name"
+
+msgid "房型名称(英文)"
+msgstr "Room Type Name (English)"
+
+msgid "排序"
+msgstr "Sort Order"
+
+msgid "房型"
+msgstr "Room Type"
+
+msgid "物品"
+msgstr "Item"
+
+msgid "标准数量"
+msgstr "Standard Quantity"
+
+msgid "摊销次数"
+msgstr "Amortization Count"
+
+msgid "标准模型条目"
+msgstr "Standard Model Item"
+
+msgid "草稿"
+msgstr "Draft"
+
+msgid "已确认"
+msgstr "Confirmed"
+
+msgid "年份"
+msgstr "Year"
+
+msgid "月份"
+msgstr "Month"
+
+msgid "月度总排放(kgCO2e)"
+msgstr "Monthly Total Emission (kgCO2e)"
+
+msgid "确认时间"
+msgstr "Confirmed At"
+
+msgid "月度报表"
+msgstr "Monthly Report"
+
+msgid "实际消耗"
+msgstr "Monthly"
+
+msgid "出库"
+msgstr "Stock-out"
+
+msgid "送洗"
+msgstr "Laundry sent"
+
+msgid "录入单位"
+msgstr "Entry Unit"
+
+msgid "数据口径"
+msgstr "Data Type"
+
+msgid "数据来源说明"
+msgstr "Data Source"
+
+msgid "系数快照"
+msgstr "Coefficient Snapshot"
+
+msgid "排放量(kgCO2e)"
+msgstr "Emission (kgCO2e)"
+
+msgid "月度消耗记录"
+msgstr "Monthly Consumption Record"
+
+msgid "年全年"
+msgstr " (Full Year)"
+
+msgid "年 Q"
+msgstr " Q"
+
+#, python-format
+msgid "%(y)s年 %(m)s月"
+msgstr "M%(m)s %(y)s"
+
+#, python-format
+msgid "%(m)s月"
+msgstr "M%(m)s"
+
+msgid "月度排放"
+msgstr "Monthly Emission"
+
+#, python-format
+msgid "%(y)s年%(m)s月"
+msgstr "M%(m)s %(y)s"
+
+msgid "季度累计"
+msgstr "Quarter Total"
+
+#, python-format
+msgid "第%(q)s季度"
+msgstr "Q%(q)s"
+
+msgid "年度累计"
+msgstr "Annual Total"
+
+#, python-format
+msgid "已确认 %(d)s/12 个月"
+msgstr "%(d)s/12 months confirmed"
+
+msgid "年度总排放"
+msgstr "Annual Emission"
+
+#, python-format
+msgid "%(y)s年 全年"
+msgstr "Year %(y)s"
+
+msgid "月均排放"
+msgstr "Monthly Average"
+
+#, python-format
+msgid "按已确认 %(d)s 个月平均"
+msgstr "Avg of %(d)s confirmed months"
+
+msgid "已确认月份"
+msgstr "Confirmed Months"
+
+msgid "个月"
+msgstr "months"
+
+msgid "全年共 12 个月"
+msgstr "12 months per year"
+
+msgid "理论基准(kgCO2e/次)"
+msgstr "Baseline (kgCO2e/clean)"
+
+msgid "条目数"
+msgstr "Line Items"
+
+msgid "缺少系数项"
+msgstr "Missing Coefficients"
+
+msgid "总排放(kgCO2e)"
+msgstr "Total Emission (kgCO2e)"
+
+msgid "单房理论基准"
+msgstr "Per-Room Theoretical Baseline"
+
+msgid "月度总排放"
+msgstr "Monthly Total Emission"
+
+msgid "分类占比"
+msgstr "Category Share"
+
+msgid "物品创建成功"
+msgstr "Item created successfully"
+
+msgid "参数格式错误"
+msgstr "Invalid parameter format"
+
+msgid "物品更新成功"
+msgstr "Item updated successfully"
+
+#, python-format
+msgid "已%(action)s：%(name)s"
+msgstr "%(action)s: %(name)s"
+
+msgid "启用"
+msgstr "Enable"
+
+msgid "停用"
+msgstr "Disabled"
+
+msgid "系数单位"
+msgstr "Coefficient Unit"
+
+msgid "示例物品"
+msgstr "Sample Item"
+
+msgid "导入模板"
+msgstr "Import Template"
+
+#, python-format
+msgid "第 %(row)s 行导入失败：%(error)s"
+msgstr "Row %(row)s import failed: %(error)s"
+
+#, python-format
+msgid "导入完成：新增 %(c)s 条，更新 %(u)s 条，失败 %(e)s 条"
+msgstr "Import complete: %(c)s created, %(u)s updated, %(e)s failed"
+
+msgid "标准模型已保存"
+msgstr "Standard model saved"
+
+msgid "待确认"
+msgstr "Confirmed"
+
+#, fuzzy
+#| msgid "月度录入"
+msgid "未录入"
+msgstr "Not entered"
+
+msgid "未到期"
+msgstr "Not yet due"
+
+msgid "该月份已确认，无法修改记录"
+msgstr "This month is confirmed; records cannot be modified"
+
+msgid "数量格式错误"
+msgstr "Invalid quantity format"
+
+msgid "记录已保存"
+msgstr "Record saved"
+
+#, python-format
+msgid "第 %(row)s 行：物品编号 %(code)s 不存在"
+msgstr "Row %(row)s: item code %(code)s does not exist"
+
+#, python-format
+msgid "第 %(row)s 行格式错误：%(line)s"
+msgstr "Row %(row)s malformed: %(line)s"
+
+#, python-format
+msgid "批量粘贴完成：成功 %(ok)s 条，失败 %(fail)s 条"
+msgstr "Paste completed: %(ok)s succeeded, %(fail)s failed"
+
+msgid "记录已删除"
+msgstr "Record deleted"
+
+#, python-format
+msgid "%(year)s年%(month)s月已确认归档"
+msgstr "%(year)s-%(month)s confirmed and archived"
+
+msgid "已取消确认，可继续修改"
+msgstr "Confirmation removed; editing allowed"
+
+msgid "年度总览"
+msgstr "Annual Overview"
+
+msgid "月度消耗模板"
+msgstr "Monthly Consumption Template"
+
+msgid "该月份已确认，无法导入"
+msgstr "This month is confirmed; import not allowed"
+
+#, python-format
+msgid "导入完成：成功 %(c)s 条，失败 %(e)s 条"
+msgstr "Import complete: %(c)s succeeded, %(e)s failed"
+
 msgid "系数"
 msgstr "Coefficient"
 
-#: templates/coefficients/coefficient_confirm_delete.html:44
-#: templates/coefficients/coefficient_form.html:102
-#: templates/coefficients/coefficient_import.html:61
-#: templates/data_entry/consumer_form.html:125
-#: templates/data_entry/consumption_form.html:207
+msgid "碳排放管理系统"
+msgstr "Carbon Emission Management System"
+
+msgid "客房板块"
+msgstr "Guestrooms"
+
+msgid "餐厅板块"
+msgstr "Restaurants"
+
+msgid "数据看板"
+msgstr "Dashboard"
+
+msgid "系数库管理"
+msgstr "Item Library"
+
+msgid "客房标准模型"
+msgstr "Room Models"
+
+msgid "月度实际消耗"
+msgstr "Monthly"
+
+msgid "数据录入"
+msgstr "Data Entry"
+
+msgid "退出"
+msgstr "Logout"
+
+msgid "删除系数"
+msgstr "Delete Coefficient"
+
+msgid "确认删除"
+msgstr "Confirm Delete"
+
+msgid "您确定要删除以下系数吗？此操作不可撤销！"
+msgstr ""
+"Are you sure you want to delete the following coefficients? This cannot be "
+"undone!"
+
+msgid "分类"
+msgstr "Category"
+
 msgid "取消"
 msgstr "Cancel"
 
-#: templates/coefficients/coefficient_form.html:5
-#: templates/coefficients/coefficient_form.html:14
 msgid "编辑系数"
 msgstr "Edit Coefficient"
 
-#: templates/coefficients/coefficient_form.html:5
-#: templates/coefficients/coefficient_form.html:14
-#: templates/coefficients/coefficient_list.html:100
 msgid "新增系数"
 msgstr "Add Coefficient"
 
-#: templates/coefficients/coefficient_form.html:18
-#: templates/coefficients/coefficient_import.html:13
 msgid "首页"
 msgstr "Home"
 
-#: templates/coefficients/coefficient_form.html:21
-#: templates/coefficients/coefficient_list.html:227
-#: templates/data_entry/consumer_form.html:30
-#: templates/data_entry/consumer_list.html:241
-#: templates/data_entry/consumption_list.html:381
 msgid "编辑"
 msgstr "Edit"
 
-#: templates/coefficients/coefficient_form.html:21
-#: templates/data_entry/consumer_form.html:32
 msgid "新增"
 msgstr "Add"
 
-#: templates/coefficients/coefficient_form.html:49
-#: templates/coefficients/coefficient_form.html:65
 msgid "可输入新分类或从列表选择"
 msgstr "Enter a new category or select from the list"
 
-#: templates/coefficients/coefficient_form.html:86
 msgid "保留小数点后3位"
 msgstr "Keep up to 3 decimal places"
 
-#: templates/coefficients/coefficient_form.html:105
-#: templates/data_entry/consumer_form.html:129
-#: templates/data_entry/consumption_form.html:211
 msgid "保存"
 msgstr "Save"
 
-#: templates/coefficients/coefficient_import.html:4
-#: templates/coefficients/coefficient_import.html:15
-#: templates/coefficients/coefficient_list.html:103
-#: templates/data_entry/consumer_list.html:116
-#: templates/data_entry/consumption_list.html:136
 msgid "批量导入"
 msgstr "Batch Import"
 
-#: templates/coefficients/coefficient_import.html:10
 msgid "批量导入系数"
 msgstr "Batch Import Coefficients"
 
-#: templates/coefficients/coefficient_import.html:25
-#: templates/data_entry/consumer_import_form.html:18
-#: templates/data_entry/import_form.html:18
 msgid "导入说明"
 msgstr "Import Instructions"
 
-#: templates/coefficients/coefficient_import.html:27
 msgid "点击下方按钮下载导入模板"
 msgstr "Click the button below to download the import template"
 
-#: templates/coefficients/coefficient_import.html:28
 msgid ""
 "在模板中填写数据，必填字段：一级分类、二级分类、单位、碳排放系数；可选字段："
 "产品举例"
 msgstr ""
-"Fill in the data in the template. Required fields: Level 1 Category, Level 2 "
-"Category, Unit, Emission Coefficient; Optional: Product Notes"
+"Fill in the template. Required fields: Level 1 Category, Level 2 Category, "
+"Unit, Emission Coefficient; optional: Product Examples"
 
-#: templates/coefficients/coefficient_import.html:29
 msgid "碳排放系数必须为数字，保留小数点后3位"
 msgstr "Emission coefficient must be a number with up to 3 decimal places"
 
-#: templates/coefficients/coefficient_import.html:30
 msgid "上传填写好的Excel文件进行导入"
 msgstr "Upload the completed Excel file to import"
 
-#: templates/coefficients/coefficient_import.html:31
 msgid "如果同一一二级分类已存在，将更新该记录"
 msgstr ""
-"If the same Level 1 and Level 2 category already exists, the record will be "
-"updated"
+"If a record with the same categories already exists, it will be updated"
 
-#: templates/coefficients/coefficient_import.html:35
 msgid "下载导入模板"
 msgstr "Download Import Template"
 
-#: templates/coefficients/coefficient_import.html:47
 msgid "选择Excel文件"
 msgstr "Select Excel File"
 
-#: templates/coefficients/coefficient_import.html:54
-#: templates/coefficients/coefficient_import.html:92
 msgid "未选择任何文件"
 msgstr "No file selected"
 
-#: templates/coefficients/coefficient_import.html:56
 msgid "支持 .xlsx 和 .xls 格式"
 msgstr "Supports .xlsx and .xls formats"
 
-#: templates/coefficients/coefficient_import.html:64
-#: templates/data_entry/consumer_import_form.html:80
-#: templates/data_entry/import_form.html:84
 msgid "开始导入"
 msgstr "Start Import"
 
-#: templates/coefficients/coefficient_import.html:99
 msgid "导入中..."
 msgstr "Importing..."
 
-#: templates/coefficients/coefficient_list.html:77
 msgid "碳排放系数管理"
 msgstr "Carbon Emission Coefficient Management"
 
-#: templates/coefficients/coefficient_list.html:78
 msgid "统一管理碳排放系数库"
 msgstr "Unified management of carbon emission coefficient database"
 
-#: templates/coefficients/coefficient_list.html:95
-#: templates/data_entry/consumer_list.html:108
-#: templates/data_entry/consumption_list.html:128
 msgid "清除筛选"
 msgstr "Clear Filters"
 
-#: templates/coefficients/coefficient_list.html:106
-#: templates/data_entry/consumer_list.html:119
-#: templates/data_entry/consumption_list.html:139
 msgid "下载模板"
 msgstr "Download Template"
 
-#: templates/coefficients/coefficient_list.html:110
-#: templates/coefficients/coefficient_list.html:375
-#: templates/data_entry/consumption_list.html:143
-#: templates/data_entry/consumption_list.html:634
 msgid "导出数据"
 msgstr "Export Data"
 
-#: templates/coefficients/coefficient_list.html:128
-#: templates/data_entry/consumer_list.html:138
-#: templates/data_entry/consumption_list.html:161
 msgid "序号"
 msgstr "Number"
 
-#: templates/coefficients/coefficient_list.html:137
-#: templates/coefficients/coefficient_list.html:154
-#: templates/data_entry/consumer_list.html:147
-#: templates/data_entry/consumption_list.html:170
-#: templates/data_entry/consumption_list.html:187
-#: templates/data_entry/consumption_list.html:255
-#: templates/data_entry/consumption_list.html:272
 msgid "搜索..."
 msgstr "Search..."
 
-#: templates/coefficients/coefficient_list.html:138
-#: templates/coefficients/coefficient_list.html:155
-#: templates/dashboard/dashboard.html:57 templates/dashboard/dashboard.html:66
-#: templates/dashboard/dashboard.html:77 templates/dashboard/dashboard.html:745
-#: templates/dashboard/data_customization.html:63
-#: templates/dashboard/data_customization.html:72
-#: templates/dashboard/data_customization.html:81
-#: templates/data_entry/consumer_list.html:148
-#: templates/data_entry/consumption_list.html:171
-#: templates/data_entry/consumption_list.html:188
-#: templates/data_entry/consumption_list.html:256
-#: templates/data_entry/consumption_list.html:273
 msgid "全部"
 msgstr "All"
 
-#: templates/coefficients/coefficient_list.html:199
-#: templates/data_entry/consumer_list.html:210
-#: templates/data_entry/consumption_list.html:318
 msgid "操作"
 msgstr "Actions"
 
-#: templates/coefficients/coefficient_list.html:230
-#: templates/data_entry/consumer_list.html:244
-#: templates/data_entry/consumption_list.html:384
 msgid "删除"
 msgstr "Delete"
 
-#: templates/coefficients/coefficient_list.html:239
-#: templates/dashboard/data_customization.html:174
 msgid "暂无数据"
 msgstr "No data available"
 
-#: templates/coefficients/coefficient_list.html:290
-#: templates/data_entry/consumer_list.html:304
-#: templates/data_entry/consumption_list.html:444
 msgid "第"
 msgstr "Page"
 
-#: templates/coefficients/coefficient_list.html:290
-#: templates/data_entry/consumer_list.html:304
-#: templates/data_entry/consumption_list.html:444
 msgid "页，共"
 msgstr "of"
 
-#: templates/coefficients/coefficient_list.html:290
-#: templates/data_entry/consumer_list.html:304
-#: templates/data_entry/consumption_list.html:444
 msgid "页"
 msgstr "pages"
 
-#: templates/coefficients/coefficient_list.html:290
-#: templates/data_entry/consumer_list.html:304
-#: templates/data_entry/consumption_list.html:444
 msgid "总计"
 msgstr "Total"
 
-#: templates/coefficients/coefficient_list.html:290
-#: templates/dashboard/dashboard.html:103
-#: templates/data_entry/consumer_list.html:304
-#: templates/data_entry/consumption_list.html:444
-#: templates/data_entry/consumption_list.html:460
-#: templates/data_entry/consumption_list.html:495
-#: templates/data_entry/consumption_list.html:512
-#: templates/data_entry/import_progress.html:44
 msgid "条"
 msgstr "items"
 
-#: templates/coefficients/coefficient_list.html:371
-#: templates/data_entry/consumption_list.html:627
 msgid "导出选中"
 msgstr "Export Selected"
 
-#: templates/coefficients/dashboard.html:11
 msgid "欢迎使用碳排放管理系统"
 msgstr "Welcome to Carbon Emission Management System"
 
-#: templates/coefficients/dashboard.html:22
 msgid "用户信息"
 msgstr "User Information"
 
-#: templates/coefficients/dashboard.html:45
 msgid "管理碳排放系数库，支持增删改查和批量导入导出"
 msgstr ""
-"Manage carbon emission coefficient database with CRUD and batch import/export"
+"Manage the carbon emission coefficient library, with create/edit/delete and "
+"batch import/export"
 
-#: templates/coefficients/dashboard.html:47
-#: templates/coefficients/dashboard.html:63
 msgid "进入管理"
 msgstr "Enter Management"
 
-#: templates/coefficients/dashboard.html:61
 msgid "录入和导入碳排放数据，进行自动匹配和计算"
 msgstr ""
-"Enter and import carbon emission data for automatic matching and calculation"
+"Enter and import carbon emission data with automatic matching and calculation"
 
-#: templates/coefficients/dashboard.html:75
 msgid "系统说明"
 msgstr "System Description"
 
-#: templates/coefficients/dashboard.html:79
 msgid "功能特点"
 msgstr "Features"
 
-#: templates/coefficients/dashboard.html:81
 msgid "多酒店支持，数据隔离"
 msgstr "Multi-hotel support with data isolation"
 
-#: templates/coefficients/dashboard.html:82
 msgid "权限管理，分级授权"
 msgstr "Permission management with hierarchical authorization"
 
-#: templates/coefficients/dashboard.html:83
 msgid "系数库统一管理"
 msgstr "Unified coefficient database management"
 
-#: templates/coefficients/dashboard.html:84
 msgid "智能匹配算法"
 msgstr "Intelligent matching algorithm"
 
-#: templates/coefficients/dashboard.html:85
 msgid "批量导入导出"
 msgstr "Batch import and export"
 
-#: templates/coefficients/dashboard.html:86
 msgid "中英文双语支持"
 msgstr "Bilingual support (Chinese and English)"
 
-#: templates/coefficients/dashboard.html:90
 msgid "使用流程"
 msgstr "Usage Process"
 
-#: templates/coefficients/dashboard.html:92
 msgid "管理员维护碳排放系数库"
 msgstr "Administrator maintains the carbon emission coefficient database"
 
-#: templates/coefficients/dashboard.html:93
 msgid "用户录入或导入消耗数据"
 msgstr "Users enter or import consumption data"
 
-#: templates/coefficients/dashboard.html:94
 msgid "系统自动匹配系数并计算"
 msgstr "System automatically matches coefficients and calculates"
 
-#: templates/coefficients/dashboard.html:95
 msgid "查看数据分析和报表"
 msgstr "View data analysis and reports"
 
-#: templates/coefficients/login.html:8 templates/coefficients/login.html:300
 msgid "登录"
 msgstr "Login"
 
-#: templates/coefficients/login.html:239
 msgid "酒店碳排放管理平台"
 msgstr "Hotel Carbon Emission Management Platform"
 
-#: templates/coefficients/login.html:240
 msgid "精准测算酒店碳排放，助力可持续经营"
 msgstr "Accurate carbon emission calculation for sustainable hotel operations"
 
-#: templates/coefficients/login.html:332
 msgid "登录中..."
 msgstr "Logging in..."
 
-#: templates/coefficients/profile.html:4 templates/coefficients/profile.html:10
 msgid "个人中心"
 msgstr "Profile Center"
 
-#: templates/coefficients/profile.html:11
 msgid "查看和编辑您的个人信息"
 msgstr "View and edit your personal information"
 
-#: templates/coefficients/profile.html:19
 msgid "基本信息"
 msgstr "Basic Information"
 
-#: templates/coefficients/profile.html:29
 msgid "用户名不可修改"
 msgstr "Username cannot be changed"
 
-#: templates/coefficients/profile.html:33
 msgid "电子邮件"
 msgstr "Email"
 
-#: templates/coefficients/profile.html:38
 msgid "名"
 msgstr "First Name"
 
-#: templates/coefficients/profile.html:43
 msgid "姓"
 msgstr "Last Name"
 
-#: templates/coefficients/profile.html:63
 msgid "加入时间"
 msgstr "Join Date"
 
-#: templates/coefficients/profile.html:70
 msgid "保存修改"
 msgstr "Save Changes"
 
-#: templates/coefficients/profile.html:73
 msgid "返回首页"
 msgstr "Back to Home"
 
-#: templates/coefficients/profile.html:84
 msgid "账号状态"
 msgstr "Account Status"
 
-#: templates/coefficients/profile.html:88
 msgid "审批状态"
 msgstr "Approval Status"
 
-#: templates/coefficients/profile.html:90
 msgid "已审批"
 msgstr "Approved"
 
-#: templates/coefficients/profile.html:92
 msgid "待审批"
 msgstr "Pending Approval"
 
-#: templates/coefficients/profile.html:97
 msgid "系数管理权限"
 msgstr "Coefficient Management Permission"
 
-#: templates/coefficients/profile.html:99
 msgid "已开通"
 msgstr "Enabled"
 
-#: templates/coefficients/profile.html:101
 msgid "未开通"
 msgstr "Disabled"
 
-#: templates/coefficients/profile.html:106
 msgid "管理员权限"
 msgstr "Admin Permission"
 
-#: templates/coefficients/profile.html:108
 msgid "超级管理员"
 msgstr "Super Admin"
 
-#: templates/coefficients/profile.html:110
 msgid "管理员"
 msgstr "Admin"
 
-#: templates/coefficients/profile.html:112
 msgid "普通用户"
 msgstr "Regular User"
 
-#: templates/coefficients/profile.html:117
 msgid "最后登录"
 msgstr "Last Login"
 
-#: templates/coefficients/profile.html:125
 msgid "密码修改"
 msgstr "Change Password"
 
-#: templates/coefficients/profile.html:128
 msgid "如需修改密码，请联系系统管理员"
 msgstr "Please contact the system administrator to change your password"
 
-#: templates/coefficients/profile.html:130
 msgid "访问管理后台"
 msgstr "Visit Admin Panel"
 
-#: templates/dashboard/dashboard.html:17
-#: templates/dashboard/data_customization.html:17
 msgid "消耗记录数据可视化分析"
 msgstr "Consumption Data Visualization and Analysis"
 
-#: templates/dashboard/dashboard.html:27
-#: templates/dashboard/data_customization.html:4
-#: templates/dashboard/data_customization.html:27
 msgid "数据定制"
 msgstr "Data Customization"
 
-#: templates/dashboard/dashboard.html:29
-#: templates/dashboard/data_customization.html:29
 msgid "自定义对比分析表格"
 msgstr "Custom Comparison Analysis Table"
 
-#: templates/dashboard/dashboard.html:41 templates/dashboard/dashboard.html:44
-#: templates/dashboard/data_customization.html:97
-#: templates/dashboard/data_customization.html:113
-#: templates/data_entry/consumer_list.html:94
-#: templates/data_entry/consumer_list.html:96
-#: templates/data_entry/consumption_list.html:114
-#: templates/data_entry/consumption_list.html:116
 msgid "开始日期"
 msgstr "Start Date"
 
-#: templates/dashboard/dashboard.html:48 templates/dashboard/dashboard.html:51
-#: templates/dashboard/data_customization.html:102
-#: templates/dashboard/data_customization.html:118
-#: templates/data_entry/consumer_list.html:101
-#: templates/data_entry/consumer_list.html:103
-#: templates/data_entry/consumption_list.html:121
-#: templates/data_entry/consumption_list.html:123
 msgid "结束日期"
 msgstr "End Date"
 
-#: templates/dashboard/dashboard.html:101
 msgid "总记录数"
 msgstr "Total Records"
 
-#: templates/dashboard/dashboard.html:117
-#: templates/data_entry/consumption_list.html:464
-#: templates/data_entry/consumption_list.html:499
 msgid "总消耗数量"
 msgstr "Total Quantity"
 
-#: templates/dashboard/dashboard.html:119
 msgid "单位（KG）"
 msgstr "Unit (KG)"
 
-#: templates/dashboard/dashboard.html:133
-#: templates/data_entry/consumption_list.html:469
-#: templates/data_entry/consumption_list.html:504
 msgid "总碳排放量"
 msgstr "Total Carbon Emission"
 
-#: templates/dashboard/dashboard.html:135
 msgid "千克二氧化碳当量"
 msgstr "kgCO2e"
 
-#: templates/dashboard/dashboard.html:149
-#: templates/dashboard/dashboard.html:537
-#: templates/dashboard/dashboard.html:593
-#: templates/data_entry/consumption_list.html:475
 msgid "总成本"
 msgstr "Total Cost"
 
-#: templates/dashboard/dashboard.html:151
 msgid "单位（HK$）"
 msgstr "Unit (HK$)"
 
-#: templates/dashboard/dashboard.html:167
 msgid "碳排放量趋势"
 msgstr "Carbon Emissions Trend"
 
-#: templates/dashboard/dashboard.html:169
-#: templates/dashboard/dashboard.html:197
 msgid "按日"
 msgstr "By Day"
 
-#: templates/dashboard/dashboard.html:170
-#: templates/dashboard/dashboard.html:198
 msgid "按月"
 msgstr "By Month"
 
-#: templates/dashboard/dashboard.html:181
 msgid "餐厅碳排放分布"
 msgstr "Restaurant Emission Distribution"
 
-#: templates/dashboard/dashboard.html:195
 msgid "成本趋势"
 msgstr "Cost Trend"
 
-#: templates/dashboard/dashboard.html:209
 msgid "餐厅成本分布"
 msgstr "Restaurant Cost Distribution"
 
-#: templates/dashboard/dashboard.html:223
 msgid "调整后的日碳排量"
 msgstr "Adjusted Carbon Emission Trend"
 
-#: templates/dashboard/dashboard.html:233
 msgid "餐厅人均碳排量"
 msgstr "Per Capita Emission by Restaurant"
 
-#: templates/dashboard/dashboard.html:250
-#: templates/dashboard/dashboard.html:721
 msgid "一级分类碳排放量"
 msgstr "Primary Category Emissions"
 
-#: templates/dashboard/dashboard.html:253
 msgid "返回"
 msgstr "Back"
 
-#: templates/dashboard/dashboard.html:638
 msgid "碳排放量"
 msgstr "Carbon Emission"
 
-#: templates/dashboard/dashboard.html:692
 msgid "该分类下没有二级分类数据"
 msgstr "No sub-categories found for this category"
 
-#: templates/dashboard/dashboard.html:704
 msgid "二级分类碳排放量"
 msgstr "Secondary Category Emissions"
 
-#: templates/dashboard/dashboard.html:800
 msgid "调整后碳排量"
 msgstr "Adjusted Carbon Emission"
 
-#: templates/dashboard/dashboard.html:856
 msgid "人均碳排量"
 msgstr "Per Capita Emission"
 
-#: templates/dashboard/data_customization.html:37
 msgid "定制条件"
 msgstr "Customization Conditions"
 
-#: templates/dashboard/data_customization.html:42
 msgid "基础设置"
 msgstr "Basic Settings"
 
-#: templates/dashboard/data_customization.html:45
 msgid "行标题"
 msgstr "Row Header"
 
-#: templates/dashboard/data_customization.html:53
 msgid "指标"
 msgstr "Metric"
 
-#: templates/dashboard/data_customization.html:90
 msgid "对比周期"
 msgstr "Comparison Periods"
 
-#: templates/dashboard/data_customization.html:94
 msgid "对比列 1"
 msgstr "Comparison Column 1"
 
-#: templates/dashboard/data_customization.html:110
 msgid "对比列 2"
 msgstr "Comparison Column 2"
 
-#: templates/dashboard/data_customization.html:126
 msgid "生成表格"
 msgstr "Generate Table"
 
-#: templates/dashboard/data_customization.html:136
 msgid "定制结果"
 msgstr "Customized Results"
 
-#: templates/dashboard/data_customization.html:151
 msgid "差异"
 msgstr "Difference"
 
-#: templates/dashboard/data_customization.html:152
 msgid "变化率"
 msgstr "Change Rate"
 
-#: templates/dashboard/data_customization.html:180
 msgid "合计"
 msgstr "Total"
 
-#: templates/data_entry/consumer_form.html:6
-#: templates/data_entry/consumer_form.html:40
 msgid "编辑消费者数据"
 msgstr "Edit Consumer Data"
 
-#: templates/data_entry/consumer_form.html:8
-#: templates/data_entry/consumer_form.html:42
-#: templates/data_entry/consumer_list.html:113
 msgid "新增消费者数据"
 msgstr "Add Consumer Data"
 
-#: templates/data_entry/consumer_form.html:81
 msgid "选择消费者数据对应的日期"
 msgstr "Select the date for consumer data"
 
-#: templates/data_entry/consumer_form.html:96
 msgid "输入当日消费者总人数"
 msgstr "Enter total number of consumers for the day"
 
-#: templates/data_entry/consumer_form.html:117
 msgid "提示："
 msgstr "Note:"
 
-#: templates/data_entry/consumer_form.html:118
 msgid "当日碳排总量将根据该餐厅和日期的物料消耗记录自动计算。"
 msgstr ""
-"Daily carbon emissions will be automatically calculated based on material "
-"consumption records for this restaurant and date."
+"Total daily emissions are calculated automatically from the material "
+"consumption records of that restaurant and date."
 
-#: templates/data_entry/consumer_import_form.html:4
-#: templates/data_entry/consumer_import_form.html:10
 msgid "消费者数据导入"
 msgstr "Consumer Data Import"
 
-#: templates/data_entry/consumer_import_form.html:11
 msgid "批量导入消费者数据记录"
 msgstr "Batch import consumer data records"
 
-#: templates/data_entry/consumer_import_form.html:21
-#: templates/data_entry/import_form.html:21
 msgid "文件格式要求："
 msgstr "File Format Requirements:"
 
-#: templates/data_entry/consumer_import_form.html:24
-#: templates/data_entry/import_form.html:24
 msgid "文件大小不超过 10MB"
 msgstr "File size must not exceed 10MB"
 
-#: templates/data_entry/consumer_import_form.html:25
-#: templates/data_entry/import_form.html:25
 msgid "必须包含以下列（顺序不限）："
 msgstr "Must contain the following columns (order does not matter):"
 
-#: templates/data_entry/consumer_import_form.html:27
-#: templates/data_entry/import_form.html:27
 msgid "餐厅名称"
 msgstr "Restaurant name"
 
-#: templates/data_entry/consumer_import_form.html:28
-#: templates/data_entry/import_form.html:30
 msgid "格式：YYYY-MM-DD，例如：2024-01-01"
 msgstr "Format: YYYY-MM-DD, e.g.: 2024-01-01"
 
-#: templates/data_entry/consumer_import_form.html:29
 msgid "整数，必须大于0"
 msgstr "Integer, must be greater than 0"
 
-#: templates/data_entry/consumer_import_form.html:30
 msgid "（可选）备注信息"
 msgstr "(Optional) Notes"
 
-#: templates/data_entry/consumer_import_form.html:35
-#: templates/data_entry/import_form.html:39
 msgid "注意事项："
 msgstr "Notes:"
 
-#: templates/data_entry/consumer_import_form.html:37
 msgid "同一餐厅、日期的记录不能重复"
 msgstr "Records with the same restaurant and date cannot be duplicated"
 
-#: templates/data_entry/consumer_import_form.html:38
 msgid "日期格式必须正确"
 msgstr "Date format must be correct"
 
-#: templates/data_entry/consumer_import_form.html:39
 msgid "消费者人数必须是正整数"
 msgstr "Consumer count must be a positive integer"
 
-#: templates/data_entry/consumer_import_form.html:40
-#: templates/data_entry/import_form.html:45
 msgid "导入过程中会自动验证数据，无效的行将被跳过并显示错误信息"
 msgstr ""
-"Data will be automatically validated during import, invalid rows will be "
-"skipped and error messages will be displayed"
+"Data is validated during import; invalid rows are skipped and reported as "
+"errors"
 
-#: templates/data_entry/consumer_import_form.html:41
 msgid "如果记录已存在，将被视为导入失败"
 msgstr "If a record already exists, it will be treated as an import failure"
 
-#: templates/data_entry/consumer_import_form.html:46
-#: templates/data_entry/import_form.html:50
 msgid "建议先下载模板文件，按照模板格式填写数据后再导入"
 msgstr ""
-"It is recommended to download the template file first, fill in the data "
-"according to the template format, and then import"
+"We recommend downloading the template first, filling in the data, then "
+"importing"
 
-#: templates/data_entry/consumer_import_form.html:54
-#: templates/data_entry/import_form.html:58
 msgid "上传文件"
 msgstr "Upload File"
 
-#: templates/data_entry/consumer_import_form.html:77
-#: templates/data_entry/import_form.html:81
 msgid "返回列表"
 msgstr "Back to List"
 
-#: templates/data_entry/consumer_import_result.html:4
-#: templates/data_entry/consumer_import_result.html:17
 msgid "消费者数据导入结果"
 msgstr "Consumer Data Import Results"
 
-#: templates/data_entry/consumer_import_result.html:18
-#: templates/data_entry/import_result.html:18
 msgid "数据导入完成"
 msgstr "Data import completed"
 
-#: templates/data_entry/consumer_import_result.html:25
-#: templates/data_entry/import_result.html:25
 msgid "导入统计"
 msgstr "Import Statistics"
 
-#: templates/data_entry/consumer_import_result.html:38
-#: templates/data_entry/import_result.html:38
 msgid "成功导入"
 msgstr "Successfully Imported"
 
-#: templates/data_entry/consumer_import_result.html:44
-#: templates/data_entry/import_progress.html:44
-#: templates/data_entry/import_result.html:44
 msgid "失败记录"
 msgstr "Failed Records"
 
-#: templates/data_entry/consumer_import_result.html:60
-#: templates/data_entry/import_result.html:60
 msgid "以下记录导入失败，请检查数据后重新导入："
 msgstr ""
-"The following records failed to import, please check the data and re-import:"
+"The following records failed to import. Please check the data and re-import:"
 
-#: templates/data_entry/consumer_import_result.html:67
-#: templates/data_entry/import_progress.html:52
-#: templates/data_entry/import_result.html:67
 msgid "行号"
 msgstr "Row Number"
 
-#: templates/data_entry/consumer_import_result.html:89
 #, python-format
 msgid ""
 "\n"
@@ -1539,238 +1312,169 @@ msgstr[1] ""
 "            Successfully imported %(counter)s records!\n"
 "        "
 
-#: templates/data_entry/consumer_import_result.html:101
-#: templates/data_entry/import_progress.html:77
-#: templates/data_entry/import_result.html:101
 msgid "继续导入"
 msgstr "Continue Import"
 
-#: templates/data_entry/consumer_import_result.html:105
-#: templates/data_entry/import_result.html:105
 msgid "查看记录列表"
 msgstr "View Record List"
 
-#: templates/data_entry/consumer_list.html:64
-#: templates/data_entry/consumption_list.html:84
 msgid "记录和管理物料消耗数据"
 msgstr "Record and Manage Material Consumption Data"
 
-#: templates/data_entry/consumer_list.html:77
-#: templates/data_entry/consumption_list.html:97
 msgid "记录餐厅当日消费者数量"
 msgstr "Record daily consumer count for the restaurant"
 
-#: templates/data_entry/consumer_list.html:95
-#: templates/data_entry/consumption_list.html:115
 msgid "选择开始日期"
 msgstr "Select start date"
 
-#: templates/data_entry/consumer_list.html:102
-#: templates/data_entry/consumption_list.html:122
 msgid "选择结束日期"
 msgstr "Select end date"
 
-#: templates/data_entry/consumer_list.html:122
 msgid "确定要刷新所有记录的碳排放数据吗？"
 msgstr "Are you sure you want to refresh carbon emission data for all records?"
 
-#: templates/data_entry/consumer_list.html:123
 msgid "刷新碳排放"
 msgstr "Refresh Emissions"
 
-#: templates/data_entry/consumer_list.html:193
 msgid "当日碳排总量"
 msgstr "Daily Total Emissions"
 
-#: templates/data_entry/consumer_list.html:207
 msgid "调整后当日碳排总量"
 msgstr "Adjusted Daily Total Carbon Emission"
 
-#: templates/data_entry/consumer_list.html:220
 msgid "人"
 msgstr "people"
 
-#: templates/data_entry/consumer_list.html:243
-#: templates/data_entry/consumption_list.html:383
 msgid "确定要删除这条记录吗？"
 msgstr "Are you sure you want to delete this record?"
 
-#: templates/data_entry/consumer_list.html:253
 msgid "暂无消费者数据"
 msgstr "No consumer data available"
 
-#: templates/data_entry/consumption_form.html:5
-#: templates/data_entry/consumption_form.html:23
 msgid "编辑消耗记录"
 msgstr "Edit Consumption Record"
 
-#: templates/data_entry/consumption_form.html:5
-#: templates/data_entry/consumption_form.html:23
-#: templates/data_entry/consumption_list.html:133
 msgid "新增消耗记录"
 msgstr "Add Consumption Record"
 
-#: templates/data_entry/consumption_form.html:116
 msgid "产品信息"
 msgstr "Product Information"
 
-#: templates/data_entry/consumption_form.html:169
 msgid "碳排放系数(kgCO2e/单位)"
 msgstr "Emission Coefficient (kgCO2e/unit)"
 
-#: templates/data_entry/consumption_form.html:171
 msgid "根据选择的产品自动获取"
 msgstr "Auto-filled based on selected product"
 
-#: templates/data_entry/consumption_form.html:178
 msgid "自动计算：数量 × 碳排放系数"
 msgstr "Auto-calculated: Quantity × Emission Coefficient"
 
-#: templates/data_entry/consumption_form.html:225
 msgid "待选择"
 msgstr "Pending Selection"
 
-#: templates/data_entry/consumption_list.html:285
 msgid "消耗数量(KG)"
 msgstr "Consumption Quantity (KG)"
 
-#: templates/data_entry/consumption_list.html:393
 msgid "暂无消耗记录"
 msgstr "No consumption records"
 
-#: templates/data_entry/consumption_list.html:458
 msgid "已选择"
 msgstr "Selected"
 
-#: templates/data_entry/consumption_list.html:480
-#: templates/data_entry/consumption_list.html:519
 msgid "清除"
 msgstr "Clear"
 
-#: templates/data_entry/consumption_list.html:493
-#: templates/data_entry/consumption_list.html:512
 msgid "筛选结果"
 msgstr "Filtered Results"
 
-#: templates/data_entry/consumption_list.html:514
 msgid ""
 "数据量超过100,000条，为避免页面卡顿，未自动计算汇总统计。可缩小数据范围后查看"
 "统计信息。"
 msgstr ""
-"Data exceeds 100,000 records. To avoid performance issues, aggregate stats "
-"are not auto-calculated. Please narrow the data range to view statistics."
+"Over 100,000 records. To avoid page lag, summary statistics were not "
+"computed automatically. Narrow the range to view statistics."
 
-#: templates/data_entry/consumption_list.html:660
 msgid "导出中..."
 msgstr "Exporting..."
 
-#: templates/data_entry/import_form.html:4
-#: templates/data_entry/import_form.html:10
 msgid "数据导入"
 msgstr "Data Import"
 
-#: templates/data_entry/import_form.html:11
 msgid "批量导入物料消耗记录"
 msgstr "Batch Import Material Consumption Records"
 
-#: templates/data_entry/import_form.html:28
 msgid "产品编码（必填）"
 msgstr "Product Code (required)"
 
-#: templates/data_entry/import_form.html:29
 msgid "产品的名称"
 msgstr "Product name"
 
-#: templates/data_entry/import_form.html:31
 msgid "格式：HH:MM:SS 或 HH:MM，例如：10:30:00"
 msgstr "Format: HH:MM:SS or HH:MM, e.g.: 10:30:00"
 
-#: templates/data_entry/import_form.html:32
 msgid "产品的一级分类名称"
 msgstr "Product level 1 category name"
 
-#: templates/data_entry/import_form.html:33
 msgid "产品的二级分类名称"
 msgstr "Product level 2 category name"
 
-#: templates/data_entry/import_form.html:34
 msgid "数字，必须大于0"
 msgstr "Number, must be greater than 0"
 
-#: templates/data_entry/import_form.html:41
 msgid "产品编码为必填字段，不可为空"
 msgstr "Product code is required and cannot be empty"
 
-#: templates/data_entry/import_form.html:42
 msgid "分类和产品名称必须与系统中的数据完全匹配"
 msgstr "Category and product names must exactly match the data in the system"
 
-#: templates/data_entry/import_form.html:43
 msgid "产品必须在对应的分类下存在"
 msgstr "Product must exist under the corresponding category"
 
-#: templates/data_entry/import_form.html:44
 msgid "日期和时间格式必须正确"
 msgstr "Date and time formats must be correct"
 
-#: templates/data_entry/import_progress.html:4
 msgid "导入进度"
 msgstr "Import Progress"
 
-#: templates/data_entry/import_progress.html:10
 msgid "数据导入进度"
 msgstr "Data Import Progress"
 
-#: templates/data_entry/import_progress.html:18
 msgid "等待处理..."
 msgstr "Waiting to process..."
 
-#: templates/data_entry/import_progress.html:23
 msgid "处理中..."
 msgstr "Processing..."
 
-#: templates/data_entry/import_progress.html:31
 msgid "已处理"
 msgstr "Processed"
 
-#: templates/data_entry/import_progress.html:32
 msgid "行"
 msgstr "rows"
 
-#: templates/data_entry/import_progress.html:39
 msgid "导入完成！成功导入"
 msgstr "Import complete! Successfully imported"
 
-#: templates/data_entry/import_progress.html:39
 msgid "条记录"
 msgstr "records"
 
-#: templates/data_entry/import_progress.html:46
 msgid "下载失败数据文件"
 msgstr "Download Failed Data File"
 
-#: templates/data_entry/import_progress.html:52
 msgid "错误原因"
 msgstr "Error Reason"
 
-#: templates/data_entry/import_progress.html:74
 msgid "查看数据列表"
 msgstr "View Data List"
 
-#: templates/data_entry/import_progress.html:85
 msgid "导入失败："
 msgstr "Import failed:"
 
-#: templates/data_entry/import_progress.html:88
 msgid "重新导入"
 msgstr "Re-import"
 
-#: templates/data_entry/import_result.html:4
-#: templates/data_entry/import_result.html:17
 msgid "导入结果"
 msgstr "Import Results"
 
-#: templates/data_entry/import_result.html:89
 #, python-format
 msgid ""
 "\n"
@@ -1789,211 +1493,265 @@ msgstr[1] ""
 "            Successfully imported %(counter)s records!\n"
 "        "
 
-#~ msgid "费用"
-#~ msgstr "Cost"
+msgid "单房理论基准与实际核算结果独立展示，支持按月、季、年查看排放构成与趋势"
+msgstr ""
+"Per-room theoretical baselines and actual accounting results are shown "
+"separately, with monthly, quarterly and yearly views of emission composition "
+"and trends"
 
-#~ msgid "费用不能为负数"
-#~ msgstr "Cost cannot be negative"
-
-#~ msgid "总费用"
-#~ msgstr "Total Cost"
-
-#~ msgid "数据量超过10,000条"
-#~ msgstr "Data exceeds 10,000 records"
-
-#~ msgid "关闭"
-#~ msgstr "Close"
-
-#~ msgid "月度人均碳排量"
-#~ msgstr "Monthly Per Capita Carbon Emission"
-
-#~ msgid "3月"
-#~ msgstr "March"
-
-#~ msgid "4月"
-#~ msgstr "April"
-
-#~ msgid "自由选择行标题、列标题、日期范围和指标，生成可对比的数据表格。"
-#~ msgstr ""
-#~ "Freely choose row headers, column headers, date ranges and metrics to "
-#~ "generate comparable data tables."
-
-#~ msgid "返回数据看板"
-#~ msgstr "Back to Dashboard"
-
-#~ msgid "列标题 1"
-#~ msgstr "Column Header 1"
-
-#~ msgid "列标题 2"
-#~ msgstr "Column Header 2"
-
-#~ msgid "日期范围"
-#~ msgstr "Date Range"
-
-#~ msgid "列 1 开始日期"
-#~ msgstr "Column 1 Start Date"
-
-#~ msgid "列 1 结束日期"
-#~ msgstr "Column 1 End Date"
-
-#~ msgid "列 2 开始日期"
-#~ msgstr "Column 2 Start Date"
-
-#~ msgid "列 2 结束日期"
-#~ msgstr "Column 2 End Date"
-
-#~ msgid "消耗数量必须大于0"
-#~ msgstr "Consumption quantity must be greater than 0"
-
-#~ msgid "产品名称(英文)"
-#~ msgstr "Product Name (English)"
-
-#~ msgid "酒店的名称"
-#~ msgstr "Hotel name"
-
-#~ msgid "部门"
-#~ msgstr "Department"
-
-#~ msgid "部门名称（必须是系统中已存在的部门）"
-#~ msgstr "Department name (must exist in the system)"
-
-#~ msgid "消耗日期"
-#~ msgstr "Consumption Date"
-
-#~ msgid "部门名称必须与系统中的数据完全匹配"
-#~ msgstr "Department name must exactly match the data in the system"
-
-#~ msgid "搜索部门、分类或产品名称..."
-#~ msgstr "Search department, category or product name..."
-
-#, fuzzy, python-format
-#~| msgid "部门 \"%(dept)s\" 不存在"
-#~ msgid "餐厅 \"%(dept)s\" 不存在"
-#~ msgstr "Department \"%(dept)s\" does not exist"
-
-#, fuzzy, python-format
-#~| msgid "无效的部门：%(dept)s"
-#~ msgid "无效的餐厅：%(dept)s"
-#~ msgstr "Invalid department: %(dept)s"
-
-#~ msgid "输入酒店名称"
-#~ msgstr "Enter hotel name"
-
-#~ msgid "请选择酒店"
-#~ msgstr "Please select a hotel"
-
-#~ msgid "消耗日期不能是未来日期"
-#~ msgstr "Consumption date cannot be in the future"
-
-#~ msgid "搜索酒店名称或部门..."
-#~ msgstr "Search hotel name or department..."
+msgid "导出汇总"
+msgstr "Export Summary"
 
 #, python-format
-#~ msgid "消耗日期格式错误：%(date)s"
-#~ msgstr "Consumption date format error: %(date)s"
+msgid "%(y)s年"
+msgstr "%(y)s"
 
-#~ msgid "Product Name (English)"
-#~ msgstr "Product Name (English)"
+msgid "全年"
+msgstr "Full Year"
 
-#~ msgid "特殊备注（可选）"
-#~ msgstr "Special Notes (Optional)"
+msgid "单房理论基准（标准模型）"
+msgstr "Per-Room Theoretical Baseline (Standard Model)"
 
-#, fuzzy
-#~| msgid "更新人"
-#~ msgid "更新"
-#~ msgstr "Updated By"
+msgid "次"
+msgstr "clean"
 
-#~ msgid "查询"
-#~ msgstr "Query"
+msgid "单次标准清洁理论排放"
+msgstr "Theoretical emission per standard cleaning"
 
-#~ msgid "最近7天"
-#~ msgstr "Last 7 Days"
+msgid "尚未配置客房标准模型"
+msgstr "No room standard model configured yet."
 
-#~ msgid "最近30天"
-#~ msgstr "Last 30 Days"
-
-#~ msgid "最近90天"
-#~ msgstr "Last 90 Days"
-
-#~ msgid "每日碳排放量趋势"
-#~ msgstr "Daily Carbon Emission Trend"
-
-#~ msgid "每日消耗数量趋势"
-#~ msgstr "Daily Consumption Quantity Trend"
-
-#~ msgid "每日记录数量"
-#~ msgstr "Daily Record Count"
-
-#~ msgid "记录数量"
-#~ msgstr "Record Count"
-
-#~ msgid "例如: F101000319"
-#~ msgstr "e.g.: F101000319"
-
-#~ msgid "产品编号"
-#~ msgstr "Product Code"
-
-#~ msgid "输入或选择产品编号"
-#~ msgstr "Enter or select product code"
-
-#~ msgid "开始日期不能晚于结束日期"
-#~ msgstr "Start date cannot be later than end date"
-
-#~ msgid "开始时间不能晚于结束时间"
-#~ msgstr "Start time cannot be later than end time"
-
-#, fuzzy
-#~| msgid "输入或选择产品代码"
-#~ msgid "产品代码"
-#~ msgstr "Enter or select product code"
-
-#~ msgid "消耗开始时间"
-#~ msgstr "Consumption Start Time"
-
-#~ msgid "消耗结束时间"
-#~ msgstr "Consumption End Time"
-
-#~ msgid "产品代码不存在"
-#~ msgstr "Product code does not exist"
-
-#~ msgid "消耗日期区间"
-#~ msgstr "Consumption Date Range"
-
-#~ msgid "消耗时间区间"
-#~ msgstr "Consumption Time Range"
-
-#~ msgid "至"
-#~ msgstr "to"
-
-#~ msgid "输入产品编号，系统将自动填充产品信息"
-#~ msgstr "Enter product code, system will auto-fill product information"
-
-#~ msgid "文件处理失败"
-#~ msgstr "File processing failed"
-
-#~ msgid "绿色环保 · 智慧酒店"
-#~ msgstr "Green & Smart Hotel"
-
-#~ msgid "系数创建成功！"
-#~ msgstr "Coefficient created successfully!"
-
-#~ msgid "即将上线"
-#~ msgstr "Coming Soon"
-
-#~ msgid "选择所属部门"
-#~ msgstr "Select Department"
-
-#~ msgid "产品编码不存在，请选择有效的产品编码"
-#~ msgstr "Product code does not exist, please select a valid product code"
-
-#~ msgid "导出全部"
-#~ msgstr "Export All"
-
-#~ msgid "清除选择"
-#~ msgstr "Clear Selection"
+msgid "实际核算"
+msgstr "Actual Accounting"
 
 #, python-format
-#~ msgid "成功导入 %(counter)s 条消费者数据记录！"
-#~ msgid_plural "成功导入 %(counter)s 条消费者数据记录！"
-#~ msgstr[0] "Successfully imported %(counter)s consumer data record!"
-#~ msgstr[1] "Successfully imported %(counter)s consumer data records!"
+msgid "月度总排放趋势（%(year)s年）"
+msgstr "Monthly Total Emission Trend (%(year)s)"
+
+msgid "仅统计已确认月份；未录入月份不计为 0 排放。"
+msgstr ""
+"Only confirmed months are counted; months without records are not counted as "
+"zero emissions."
+
+#, python-format
+msgid "分类占比（%(period_label)s）"
+msgstr "Category Share (%(period_label)s)"
+
+msgid "分类排放堆叠趋势"
+msgstr "Stacked Emission by Category"
+
+#, python-format
+msgid "主要排放物品排行（%(period_label)s）"
+msgstr "Top Emission Items (%(period_label)s)"
+
+msgid "暂无已确认数据"
+msgstr "No confirmed data yet"
+
+msgid "编辑物品"
+msgstr "Edit Item"
+
+msgid "新增物品"
+msgstr "Add Item"
+
+msgid "导入物品"
+msgstr "Import Items"
+
+msgid "批量导入客房物品"
+msgstr "Bulk Import Room Items"
+
+msgid "支持 Excel (.xlsx, .xls) 格式；编号相同的记录将更新，否则新增。"
+msgstr ""
+"Supports Excel (.xlsx, .xls) format; records with the same code will be "
+"updated, otherwise added."
+
+msgid "导入"
+msgstr "Import"
+
+msgid "维护客房板块物品基础资料与碳排放系数，作为两套模型共用的核算依据"
+msgstr ""
+"Maintain guestroom item master data and emission coefficients as the shared "
+"accounting basis for both models"
+
+msgid "搜索编号 / 名称 / 规格"
+msgstr "Search code / name / spec"
+
+msgid "全部类别"
+msgstr "All Categories"
+
+msgid "全部状态"
+msgstr "All Status"
+
+msgid "全部方式"
+msgstr "All Methods"
+
+msgid "导出"
+msgstr "Export"
+
+msgid "模板"
+msgstr "Template"
+
+msgid "暂无物品"
+msgstr "No items yet"
+
+#, fuzzy, python-format
+#| msgid "失败 %(count)s 条记录"
+msgid "共 %(n)s 条"
+msgstr "%(n)s items"
+
+msgid ""
+"按月录入或导入实际消耗、出库与布草送洗数据，自动计算月度排放并确认归档；年度"
+"总览可全年汇总查看"
+msgstr ""
+"Enter or import actual consumption, outbound and laundry data monthly; "
+
+msgid "月度录入"
+msgstr "Monthly Entry"
+
+msgid "录入记录"
+msgstr "Add Record"
+
+msgid "批量粘贴"
+msgstr "Batch Paste"
+
+msgid "取消确认"
+msgstr "Unconfirm"
+
+msgid "确认归档"
+msgstr "Confirm & Archive"
+
+msgid "导出明细"
+msgstr "Export Details"
+
+msgid "数量/金额"
+msgstr "Qty/Amount"
+
+msgid "口径"
+msgstr "Type"
+
+msgid "排放(kg CO₂e)"
+msgstr "Emission (kg CO₂e)"
+
+msgid "正常"
+msgstr "Normal"
+
+msgid "确认删除该记录？"
+msgstr "Delete this record?"
+
+msgid "本月暂无记录，点击「录入记录」或「导入」开始"
+msgstr "No records this month. Click \"Add Record\" or \"Import\" to start"
+
+msgid "录入月度记录"
+msgstr "Add Monthly Record"
+
+msgid "选择物品"
+msgstr "Select item"
+
+msgid "当月数量或金额"
+msgstr "Monthly quantity or amount"
+
+msgid "每行一条：物品编号 数量 [备注]，Tab、逗号或空格分隔"
+msgstr ""
+"One entry per line: item code, quantity, [note]; separated by Tab, comma or "
+"space"
+
+msgid "搜索物品"
+msgstr "Search items"
+
+msgid "名称或编号"
+msgstr "Name or code"
+
+msgid "视图"
+msgstr "View"
+
+msgid "消耗量"
+msgstr "Consumption Quantity"
+
+msgid "季度合计"
+msgstr "Quarterly Totals"
+
+msgid "全部展开"
+msgstr "Expand All"
+
+msgid "全部收起"
+msgstr "Collapse All"
+
+msgid "导出 Excel"
+msgstr "Export Excel"
+
+msgid "导出 CSV"
+msgstr "Export CSV"
+
+#, python-format
+msgid "年度累计：已确认 %(confirmed_month_count)s/12 个月"
+msgstr "Annual: %(confirmed_month_count)s/12 months confirmed"
+
+msgid "草稿月份不计入正式汇总，可点击跳转月度录入编辑"
+msgstr ""
+"Draft months are not included in official totals; click to jump to monthly "
+"entry and edit"
+
+msgid "类别 / 物品名称"
+msgstr "Category / Item Name"
+
+msgid "月"
+msgstr "Month"
+
+msgid "待补充"
+msgstr "Coefficient Pending"
+
+msgid "全部类别总计"
+msgstr "All Categories"
+
+msgid "物品核算单位"
+msgstr "Accounting Unit"
+
+msgid "「待补充」表示该月已确认但缺少该物品记录，「—」表示该月未确认归档。"
+msgstr ""
+"\"Pending\" means the month was confirmed but lacks a record for this item; "
+"\"—\" means the month was not confirmed or filed."
+
+msgid ""
+"配置大床房、双床房、套房单次标准清洁流程的耗用量，实时测算各房型理论碳排放基"
+"准（kg CO₂e/次）"
+msgstr ""
+"Configure per-cleaning consumption for King, Twin and Suite rooms, and "
+"estimate the theoretical emission baseline (kg CO2e/session) in real time"
+
+msgid "已完整"
+msgstr "Complete"
+
+#, python-format
+msgid "待填写 %(n)s"
+msgstr "To fill %(n)s"
+
+msgid "待补充系数"
+msgstr "Coefficient Pending"
+
+msgid "标准模型理论基准"
+msgstr "Standard Model Baseline"
+
+#, python-format
+msgid "有 %(n)s 项缺少系数"
+msgstr "%(n)s items missing coefficients"
+
+msgid "存在待填写项，结果不完整"
+msgstr "Some fields are pending; result is incomplete"
+
+msgid "计算方式"
+msgstr "Method"
+
+msgid "待填写"
+msgstr "Pending"
+
+msgid ""
+"直接消耗 = 单次消耗量 × 系数；布草洗涤 = 单次送洗量 × 洗涤系数；周期摊销 = 单"
+"次使用数量 ÷ 预计使用次数 × 单件系数。空白为不适用，「待填写」不计入，「0」表"
+"示明确无消耗。"
+msgstr ""
+"Direct = per-use quantity x coefficient; Laundry = per-wash quantity x "
+"laundry coefficient; Amortization = per-use quantity / estimated lifespan x "
+"unit coefficient. Blank = N/A; \"Pending\" is excluded; \"0\" means "
+"explicitly no consumption."
+
+#~ msgid "保存标准模型"
+#~ msgstr "Save Standard Model"

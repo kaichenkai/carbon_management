@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<style>
+/* ============ Shared components ============ */
+.hk-card { background: #fff; border: 1px solid #d6e1de; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,.04); }
+.hk-card .pg-footer { border-radius: 0; }
+.hk-num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.hk-num-green { color: #277c61; font-weight: 700; }
+.hk-num-dark { color: #064b39; font-weight: 700; }
+.hk-num-lg { font-size: 2rem; line-height: 1.15; }
+.hk-muted { color: #5e7278; }
+.hk-unit { font-size: .8rem; color: #5e7278; font-weight: 400; }
+
+.hk-btn-primary { background: #277c61; border: 1px solid #277c61; color: #fff; border-radius: 8px; padding: 7px 14px; font-size: 14px; }
+.hk-btn-primary:hover, .hk-btn-primary:focus { background: #1f6450; border-color: #1f6450; color: #fff; }
+.hk-btn-outline { background: #f4f6f5; border: 1px solid #d6e1de; color: #064b39; border-radius: 8px; padding: 7px 14px; font-size: 14px; }
+.hk-btn-outline:hover { background: #2c7d45; border-color: #2c7d45; color: #fff; }
+.hk-btn-sm { padding: 5px 11px; font-size: 13px; }
+
+.hk-badge { display: inline-flex; align-items: center; border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 500; }
+.hk-badge-green { background: #eef6f2; color: #277c61; border: 1px solid #c9e2d5; }
+.hk-badge-amber { background: #fef3c7; color: #92400e; }
+.hk-badge-gray { background: #f3f4f6; color: #6b7280; }
+.hk-badge-red { background: #fee2e2; color: #b91c1c; }
+
+.hk-table { border-color: #eef2f0 !important; margin-bottom: 0; }
+.hk-table th { color: #5e7278; font-weight: 500; font-size: 14px; border-bottom: 1px solid #e5e7eb !important; white-space: nowrap; background: transparent; height: 40px; padding: 4px 8px; vertical-align: middle; }
+.hk-table td { border-color: #f1f5f3 !important; vertical-align: middle; padding: 8px; font-size: 14px; }
+.hk-table tbody tr:hover td { background: rgba(238,242,240,.5); }
+.hk-table tbody tr.hk-cat-row td { background: rgba(238,242,240,.4); padding: 10px 8px; }
+.hk-table tbody tr.hk-cat-row:hover td { background: rgba(228,235,232,.55); }
+.hk-table .hk-cat-row td, .hk-table .hk-cat-row button { color: #064b39; }
+
+.hk-section-title { font-size: 14px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hk-section-title i, .hk-section-title svg { color: #277c61; }
+
+.hk-pill-tabs { display: inline-flex; background: #e8ecea; border-radius: 8px; padding: 3px; gap: 3px; }
+.hk-pill-tabs a { padding: 5px 16px; border-radius: 6px; color: #4b5563; text-decoration: none; font-size: 13.5px; }
+.hk-pill-tabs a.active { background: #fff; color: #1f6450; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.hk-seg { display: inline-flex; border: 1px solid #d6e1de; border-radius: 8px; overflow: hidden; }
+.hk-seg a { padding: 0 12px; height: 36px; display: inline-flex; align-items: center; font-size: 14px; color: #064b39; text-decoration: none; background: #fff; }
+.hk-seg a:hover { background: rgba(238,242,240,.6); color: #064b39; }
+.hk-seg a.active { background: #277c61; color: #fff; }
+.hk-seg a.active:hover { background: #277c61; color: #fff; }
+.hk-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+.hk-dot-confirmed { background: #277c61; }
+.hk-dot-draft { background: #5e7278; }
+.hk-dot-not_recorded { background: #d6e1de; }
+.hk-dot-not_yet { background: transparent; border: 1px solid #d6e1de; width: 7px; height: 7px; }
+
+.hk-rank-num { width: 24px; height: 24px; border-radius: 50%; background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hk-progress { height: 6px; background: #eef2f0; border-radius: 99px; overflow: hidden; }
+.hk-progress > div { height: 100%; background: #277c61; border-radius: 99px; }
+
+.hk-input { border-radius: 10px !important; border: 1px solid #d6e1de !important; font-size: 14px; }
+.hk-label { display: block; font-size: 12px; font-weight: 500; color: #064b39; margin-bottom: 4px; }
+.hk-input:focus { border-color: #277c61 !important; box-shadow: 0 0 0 2px rgba(39,124,97,.14) !important; }
+
+.hk-icon-chip { width: 40px; height: 40px; border-radius: 8px; background: rgba(39,124,97,.1); color: #277c61; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+
+.hk-link { color: #277c61; text-decoration: none; font-size: 13.5px; }
+.hk-link:hover { color: #1f6450; text-decoration: underline; }
+.hk-link-danger { color: #db2424; text-decoration: none; font-size: 13.5px; }
+.hk-link-danger:hover { color: #b91c1c; }
+
+.hk-pending { color: #b91c1c; font-size: 13px; }
+.hk-na { color: #9ca3af; }
+</style>
+
+<div class="hk-main pb-4">
+    {% block hk_content %}{% endblock %}
+</div>
+{% endblock %}

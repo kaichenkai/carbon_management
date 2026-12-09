@@ -54,6 +54,7 @@ body > table.fixed-header-table thead th {
 .btn.btn-success,
 .btn.btn-info,
 .btn.btn-secondary,
+.btn.btn-outline-secondary,
 .btn.btn-primary {
     padding: 0.5rem 1rem !important;
     font-size: 1rem !important;
@@ -65,22 +66,32 @@ button.btn-primary {
     border-radius: 0.375rem !important;
 }
 
+/* Operation bar buttons use the unified compact style from base.html */
+.operation-bar .btn {
+    padding: 7px 14px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
 /* But keep small buttons small */
 .btn.btn-sm {
     padding: 0.25rem 0.5rem !important;
     font-size: 0.875rem !important;
 }
 </style>
-<div class="container-fluid mt-4">
-    <div class="row mb-4">
-        <div class="col">
-            <h2><i class="bi bi-calculator"></i> {% trans "碳排放系数管理" %}</h2>
-            <p class="text-muted">{% trans "统一管理碳排放系数库" %}</p>
+<div class="container-fluid mt-4 pb-4 px-0">
+    <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="card-title mb-2">
+                <i class="bi bi-calculator" style="font-size: 1.5rem;"></i>
+                {% trans "碳排放系数管理" %}
+            </h4>
+            <p class="card-text text-muted mb-0">{% trans "统一管理碳排放系数库" %}</p>
         </div>
     </div>
     
     <!-- Operation Bar -->
-    <div class="card mb-4">
+    <div class="card mb-3 operation-bar">
         <div class="card-body">
             <form method="get" id="filterForm">
                 <input type="hidden" name="sort" value="{{ current_sort }}">
@@ -91,22 +102,22 @@ button.btn-primary {
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                     <input type="text" name="query" value="{{ request.GET.query }}" class="form-control" style="width:270px;" placeholder="{{ search_form.query.field.widget.attrs.placeholder }}" title="{{ search_form.query.field.widget.attrs.placeholder }}">
                     {% if level1_filter or level2_filter or request.GET.query %}
-                    <a href="{% url 'coefficient_list' %}" class="btn btn-outline-secondary btn-clear-filter d-inline-flex align-items-center text-nowrap" style="height:45px;">
+                    <a href="{% url 'coefficient_list' %}" class="btn btn-outline-secondary btn-clear-filter d-inline-flex align-items-center text-nowrap">
                         <i class="bi bi-x-circle me-1"></i> {% trans "清除筛选" %}
                     </a>
                     {% endif %}
                     <div class="ms-auto d-flex gap-2">
-                        <a href="{% url 'coefficient_create' %}" class="btn btn-success d-inline-flex align-items-center text-nowrap">
-                            <i class="bi bi-plus-circle me-1"></i> {% trans "新增系数" %}
+                        <a href="{% url 'coefficient_create' %}" class="btn btn-outline-secondary d-inline-flex align-items-center text-nowrap gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>{% trans "新增系数" %}
                         </a>
-                        <a href="{% url 'coefficient_import' %}" class="btn btn-info d-inline-flex align-items-center text-nowrap">
-                            <i class="bi bi-upload me-1"></i> {% trans "批量导入" %}
+                        <a href="{% url 'coefficient_import' %}" class="btn btn-outline-secondary d-inline-flex align-items-center text-nowrap gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>{% trans "批量导入" %}
                         </a>
-                        <a href="{% url 'coefficient_template' %}" class="btn btn-secondary d-inline-flex align-items-center text-nowrap">
-                            <i class="bi bi-download me-1"></i> {% trans "下载模板" %}
+                        <a href="{% url 'coefficient_template' %}" class="btn btn-outline-secondary d-inline-flex align-items-center text-nowrap gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>{% trans "下载模板" %}
                         </a>
-                        <button type="button" id="exportBtn" class="btn btn-primary d-inline-flex align-items-center text-nowrap">
-                            <i class="bi bi-file-earmark-excel me-1"></i>
+                        <button type="button" id="exportBtn" class="btn btn-outline-secondary d-inline-flex align-items-center text-nowrap gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
                             <span id="exportBtnText">{% trans "导出数据" %}</span>
                         </button>
                     </div>
@@ -119,7 +130,7 @@ button.btn-primary {
     <div class="card">
         <div class="card-body p-0">
             <div style="overflow-x: auto; overflow-y: auto; max-height: 70vh;">
-                <table class="table table-hover align-middle mb-0 fixed-header-table" style="min-width: 1200px;">
+                <table class="table table-hover align-middle mb-0 fixed-header-table" style="min-width: 1200px; white-space: nowrap;">
                     <thead>
                         <tr>
                             <th>
@@ -130,8 +141,8 @@ button.btn-primary {
                                 <div class="d-flex align-items-center gap-1">
                                     <span>{% trans "一级分类" %}</span>
                                     <div class="dropdown">
-                                        <button class="btn btn-link btn-sm p-0 ms-1" type="button" data-bs-toggle="dropdown">
-                                            <i class="bi {% if level1_filter %}bi-funnel-fill text-primary{% else %}bi-funnel text-muted opacity-50{% endif %}"></i>
+                                        <button class="d-inline-flex align-items-center border-0 bg-transparent p-0" type="button" data-bs-toggle="dropdown" style="cursor:pointer;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{% if level1_filter %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;{% if level1_filter %}color:#277c61;{% else %}color:#9aa7a5;{% endif %}"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
                                         </button>
                                         <div class="dropdown-menu p-2" style="min-width:200px; max-height:320px; overflow-y:auto;">
                                             <input type="text" class="form-control form-control-sm mb-2 dropdown-filter-search" placeholder="{% trans '搜索...' %}">
@@ -147,8 +158,8 @@ button.btn-primary {
                                 <div class="d-flex align-items-center gap-1">
                                     <span>{% trans "二级分类" %}</span>
                                     <div class="dropdown">
-                                        <button class="btn btn-link btn-sm p-0 ms-1" type="button" data-bs-toggle="dropdown">
-                                            <i class="bi {% if level2_filter %}bi-funnel-fill text-primary{% else %}bi-funnel text-muted opacity-50{% endif %}"></i>
+                                        <button class="d-inline-flex align-items-center border-0 bg-transparent p-0" type="button" data-bs-toggle="dropdown" style="cursor:pointer;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{% if level2_filter %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;{% if level2_filter %}color:#277c61;{% else %}color:#9aa7a5;{% endif %}"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
                                         </button>
                                         <div class="dropdown-menu p-2" style="min-width:200px; max-height:320px; overflow-y:auto;">
                                             <input type="text" class="form-control form-control-sm mb-2 dropdown-filter-search" placeholder="{% trans '搜索...' %}">
@@ -162,35 +173,35 @@ button.btn-primary {
                             </th>
                             <th>{% trans "单位" %}</th>
                             <th>
-                                <a href="?sort=coefficient&order={% if current_sort == 'coefficient' and current_order == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}" 
-                                   class="text-decoration-none text-dark d-inline-flex align-items-center">
+                                <a href="?sort={% if current_sort == 'coefficient' and current_order == 'desc' %}{% else %}coefficient{% endif %}&order={% if current_sort == 'coefficient' %}{% if current_order == 'asc' %}desc{% endif %}{% else %}asc{% endif %}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}" 
+                                   class="text-decoration-none d-inline-flex align-items-center">
                                     {% trans "碳排放系数" %}
-                                    <span class="ms-1">
+                                    <span class="ms-1 d-inline-flex align-items-center">
                                         {% if current_sort == 'coefficient' %}
                                             {% if current_order == 'asc' %}
-                                                <i class="bi bi-arrow-up text-primary"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="m18 15-6-6-6 6"/></svg>
                                             {% else %}
-                                                <i class="bi bi-arrow-down text-primary"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="m6 9 6 6 6-6"/></svg>
                                             {% endif %}
                                         {% else %}
-                                            <i class="bi bi-arrow-down-up text-muted opacity-50"></i>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                                         {% endif %}
                                     </span>
                                 </a>
                             </th>
                             <th>
-                                <a href="?sort=updated_at&order={% if current_sort == 'updated_at' and current_order == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}" 
-                                   class="text-decoration-none text-dark d-inline-flex align-items-center">
+                                <a href="?sort={% if current_sort == 'updated_at' and current_order == 'desc' %}{% else %}updated_at{% endif %}&order={% if current_sort == 'updated_at' %}{% if current_order == 'asc' %}desc{% endif %}{% else %}asc{% endif %}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}" 
+                                   class="text-decoration-none d-inline-flex align-items-center">
                                     {% trans "最后更新" %}
-                                    <span class="ms-1">
+                                    <span class="ms-1 d-inline-flex align-items-center">
                                         {% if current_sort == 'updated_at' %}
                                             {% if current_order == 'asc' %}
-                                                <i class="bi bi-arrow-up text-primary"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="m18 15-6-6-6 6"/></svg>
                                             {% else %}
-                                                <i class="bi bi-arrow-down text-primary"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="m6 9 6 6 6-6"/></svg>
                                             {% endif %}
                                         {% else %}
-                                            <i class="bi bi-arrow-down-up text-muted opacity-50"></i>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                                         {% endif %}
                                     </span>
                                 </a>
@@ -208,7 +219,7 @@ button.btn-primary {
                             <td>{{ forloop.counter|add:page_obj.start_index|add:"-1" }}</td>
                             <td>{{ coefficient.category_level1.name }}</td>
                             <td>{{ coefficient.category_level2.name }}</td>
-                            <td><span class="badge bg-secondary">{{ coefficient.unit }}</span></td>
+                            <td><span class="badge badge-outline-green">{{ coefficient.unit }}</span></td>
                             <td><strong>{{ coefficient.coefficient|floatformat:3 }}</strong></td>
 
                             <td><small>{{ coefficient.updated_at|date:"Y/m/d" }}</small></td>
@@ -222,13 +233,9 @@ button.btn-primary {
                             </td>
 
                             <td>
-                                <div class="btn-group btn-group-sm">
-                                    <a href="{% url 'coefficient_edit' coefficient.pk %}" class="btn btn-outline-primary d-inline-flex align-items-center">
-                                        <i class="bi bi-pencil me-1"></i> {% trans "编辑" %}
-                                    </a>
-                                    <a href="{% url 'coefficient_delete' coefficient.pk %}" class="btn btn-outline-danger d-inline-flex align-items-center">
-                                        <i class="bi bi-trash me-1"></i> {% trans "删除" %}
-                                    </a>
+                                <div class="d-flex align-items-center" style="gap:12px;">
+                                    <a href="{% url 'coefficient_edit' coefficient.pk %}" class="btn-action">{% trans "编辑" %}</a>
+                                    <a href="{% url 'coefficient_delete' coefficient.pk %}" class="action-icon-danger" title="{% trans '删除' %}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></a>
                                 </div>
                             </td>
                         </tr>
@@ -245,52 +252,40 @@ button.btn-primary {
             </div>
             
             <!-- Pagination -->
-            <nav aria-label="Page navigation" class="mt-4">
+            {% if page_obj.paginator.count > 0 %}
+            <div class="pg-footer d-flex align-items-center justify-content-center flex-wrap gap-3">
+                <span class="pg-info">
+                    {% trans "第" %} {{ page_obj.number }} {% trans "页，共" %} {{ page_obj.paginator.num_pages }} {% trans "页" %} | {% trans "总计" %} {{ page_obj.paginator.count }} {% trans "条" %}
+                </span>
                 {% if page_obj.has_other_pages %}
-                <ul class="pagination justify-content-center">
+                <div class="d-flex align-items-center gap-1">
                     {% if page_obj.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page=1{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
-                            <i class="bi bi-chevron-double-left"></i>
-                        </a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
-                            <i class="bi bi-chevron-left"></i>
-                        </a>
-                    </li>
+                    <a class="pg-btn" href="?page=1{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
+                        <i class="bi bi-chevron-double-left"></i>
+                    </a>
+                    <a class="pg-btn" href="?page={{ page_obj.previous_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
                     {% endif %}
-                    
                     {% for num in page_obj.paginator.page_range %}
                         {% if page_obj.number == num %}
-                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        <span class="pg-btn active">{{ num }}</span>
                         {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                        <li class="page-item">
-                            <a class="page-link" href="?page={{ num }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">{{ num }}</a>
-                        </li>
+                        <a class="pg-btn" href="?page={{ num }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">{{ num }}</a>
                         {% endif %}
                     {% endfor %}
-                    
                     {% if page_obj.has_next %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
-                            <i class="bi bi-chevron-right"></i>
-                        </a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
-                            <i class="bi bi-chevron-double-right"></i>
-                        </a>
-                    </li>
+                    <a class="pg-btn" href="?page={{ page_obj.next_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                    <a class="pg-btn" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}&sort={{ current_sort }}&order={{ current_order }}">
+                        <i class="bi bi-chevron-double-right"></i>
+                    </a>
                     {% endif %}
-                </ul>
+                </div>
                 {% endif %}
-                {% if page_obj.paginator.count > 0 %}
-                <p class="text-center text-muted">
-                    {% trans "第" %} {{ page_obj.number }} {% trans "页，共" %} {{ page_obj.paginator.num_pages }} {% trans "页" %} | {% trans "总计" %} {{ page_obj.paginator.count }} {% trans "条" %}
-                </p>
-                {% endif %}
-            </nav>
+            </div>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -369,12 +364,12 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (count > 0) {
             exportBtnText.textContent = '{% trans "导出选中" %} (' + count + ')';
-            exportBtn.classList.remove('btn-primary');
-            exportBtn.classList.add('btn-warning');
+            exportBtn.classList.remove('btn-outline-secondary');
+            exportBtn.classList.add('btn-success');
         } else {
             exportBtnText.textContent = '{% trans "导出数据" %}';
-            exportBtn.classList.remove('btn-warning');
-            exportBtn.classList.add('btn-primary');
+            exportBtn.classList.remove('btn-success');
+            exportBtn.classList.add('btn-outline-secondary');
         }
     }
     
