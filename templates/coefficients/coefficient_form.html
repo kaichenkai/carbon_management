@@ -13,15 +13,6 @@
                 <i class="bi bi-{% if coefficient %}pencil{% else %}plus-circle{% endif %}"></i>
                 {% if coefficient %}{% trans "编辑系数" %}{% else %}{% trans "新增系数" %}{% endif %}
             </h2>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">{% trans "首页" %}</a></li>
-                    <li class="breadcrumb-item"><a href="{% url 'coefficient_list' %}">{% trans "系数管理" %}</a></li>
-                    <li class="breadcrumb-item active">
-                        {% if coefficient %}{% trans "编辑" %}{% else %}{% trans "新增" %}{% endif %}
-                    </li>
-                </ol>
-            </nav>
         </div>
     </div>
     
