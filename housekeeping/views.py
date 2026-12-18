@@ -442,7 +442,7 @@ def item_import(request):
                         'method': method,
                         'special_note': str(row[col_map['special_note']]).strip() if 'special_note' in col_map and pd.notna(row[col_map['special_note']]) else '',
                     }
-                    _, is_created = RoomItem.objects.update_or_create(code=code, defaults=defaults)
+                    obj, is_created = RoomItem.objects.update_or_create(code=code, defaults=defaults)
                     created += is_created
                     updated += not is_created
                 except Exception as e:
@@ -473,7 +473,7 @@ def room_model_cell_save(request):
         item_id, rt_id = int(data.get('item')), int(data.get('rt'))
     except (TypeError, ValueError):
         return JsonResponse({'ok': False}, status=400)
-    line, _ = RoomModelItem.objects.get_or_create(room_type_id=rt_id, item_id=item_id)
+    line, created = RoomModelItem.objects.get_or_create(room_type_id=rt_id, item_id=item_id)
     def dec(v):
         if v in (None, ''):
             return None
@@ -501,7 +501,7 @@ def room_model(request):
                 val = Decimal(value) if value.strip() != '' else None
             except InvalidOperation:
                 continue
-            line, _ = RoomModelItem.objects.get_or_create(
+            line, created = RoomModelItem.objects.get_or_create(
                 room_type_id=rt_id, item_id=item_id,
             )
             if parts[0] == 'qty':
@@ -776,21 +776,28 @@ def monthly_record_add(request):
     report = get_object_or_404(MonthlyReport, pk=request.POST['report_id'])
     if report.status == 'confirmed':
         messages.error(request, _('该月份已确认，无法修改记录'))
-        return redirect(f"{request.META.get('HTTP_REFERER')}")
+        return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
     item = get_object_or_404(RoomItem, pk=request.POST['item_id'])
     try:
         qty = Decimal(request.POST.get('quantity', '0'))
     except InvalidOperation:
         messages.error(request, _('数量格式错误'))
-        return redirect(request.META.get('HTTP_REFERER'))
+        return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
     record_type = request.POST.get('record_type', 'actual')
     if record_type not in dict(MonthlyRecord.RECORD_TYPE_CHOICES):
         record_type = 'actual'
+    entry_unit = request.POST.get('entry_unit', '').strip()
+    if entry_unit and entry_unit.lower() != item.unit.strip().lower():
+        messages.error(
+            request,
+            _('录入单位「%(eu)s」与核算单位「%(iu)s」不一致，请先换算') % {'eu': entry_unit, 'iu': item.unit},
+        )
+        return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
     MonthlyRecord.objects.update_or_create(
         report=report, item=item,
         defaults={
             'quantity': qty,
-            'entry_unit': request.POST.get('entry_unit', '').strip() or item.unit,
+            'entry_unit': entry_unit or item.unit,
             'record_type': record_type,
             'source_note': request.POST.get('source_note', '').strip(),
             'special_note': request.POST.get('special_note', ''),
@@ -799,7 +806,7 @@ def monthly_record_add(request):
     report.recalculate_total()
     report.save(update_fields=['total_emission', 'updated_at'])
     messages.success(request, _('记录已保存'))
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
@@ -809,7 +816,7 @@ def monthly_batch(request):
     report = get_object_or_404(MonthlyReport, pk=request.POST['report_id'])
     if report.status == 'confirmed':
         messages.error(request, _('该月份已确认，无法修改记录'))
-        return redirect(request.META.get('HTTP_REFERER'))
+        return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
     text = request.POST.get('batch_text', '')
     ok = fail = 0
     for lineno, raw in enumerate(text.splitlines(), start=1):
@@ -841,7 +848,7 @@ def monthly_batch(request):
     report.recalculate_total()
     report.save(update_fields=['total_emission', 'updated_at'])
     messages.success(request, _('批量粘贴完成：成功 %(ok)s 条，失败 %(fail)s 条') % {'ok': ok, 'fail': fail})
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
@@ -851,12 +858,12 @@ def monthly_record_delete(request, pk):
     report = rec.report
     if report.status == 'confirmed':
         messages.error(request, _('该月份已确认，无法修改记录'))
-        return redirect(request.META.get('HTTP_REFERER'))
+        return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
     rec.delete()
     report.recalculate_total()
     report.save(update_fields=['total_emission', 'updated_at'])
     messages.success(request, _('记录已删除'))
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
@@ -867,7 +874,7 @@ def monthly_confirm(request, pk):
     report.confirmed_at = timezone.now()
     report.save(update_fields=['status', 'confirmed_at', 'updated_at'])
     messages.success(request, _('%(year)s年%(month)s月已确认归档') % {'year': report.year, 'month': report.month})
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
@@ -878,7 +885,7 @@ def monthly_unconfirm(request, pk):
     report.confirmed_at = None
     report.save(update_fields=['status', 'confirmed_at', 'updated_at'])
     messages.success(request, _('已取消确认，可继续修改'))
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
@@ -932,6 +939,7 @@ def monthly_template(request):
     df = pd.DataFrame([{
         _('物品编号'): 'AMEN-001',
         _('消耗数量'): 100,
+        _('录入单位'): '瓶',
         _('数据口径'): _('实际消耗'),
         _('数据来源说明'): '',
         _('特殊备注'): '',
@@ -945,10 +953,14 @@ def monthly_import(request):
         report = get_object_or_404(MonthlyReport, pk=request.POST['report_id'])
         if report.status == 'confirmed':
             messages.error(request, _('该月份已确认，无法导入'))
-            return redirect(request.META.get('HTTP_REFERER'))
+            return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
         try:
             df = pd.read_excel(request.FILES['file'], engine='openpyxl')
             type_reverse = {force_str(v): k for k, v in MonthlyRecord.RECORD_TYPE_CHOICES}
+            unit_col = next(
+                (c for c in df.columns if str(c).strip() in (_('录入单位'), '录入单位', '单位', '核算单位')),
+                None,
+            )
             created = updated = errors = 0
             for idx, row in df.iterrows():
                 try:
@@ -960,10 +972,16 @@ def monthly_import(request):
                         rtype = type_reverse.get(str(row[_('数据口径')]).strip(), 'actual')
                     src = str(row[_('数据来源说明')]).strip() if _('数据来源说明') in df.columns and pd.notna(row[_('数据来源说明')]) else ''
                     item = RoomItem.objects.get(code=code)
+                    entry_unit = str(row[unit_col]).strip() if unit_col is not None and pd.notna(row[unit_col]) else ''
+                    if entry_unit and entry_unit.lower() != item.unit.strip().lower():
+                        raise ValueError(
+                            _('录入单位「%(eu)s」与核算单位「%(iu)s」不一致，请先换算') % {'eu': entry_unit, 'iu': item.unit}
+                        )
                     MonthlyRecord.objects.update_or_create(
                         report=report, item=item,
                         defaults={
                             'quantity': qty,
+                            'entry_unit': entry_unit or item.unit,
                             'special_note': note,
                             'source_note': src,
                             **({'record_type': rtype} if rtype else {}),
@@ -981,7 +999,7 @@ def monthly_import(request):
             messages.success(request, _('导入完成：成功 %(c)s 条，失败 %(e)s 条') % {'c': created, 'e': errors})
         except Exception as e:
             messages.error(request, _('导入失败：%(error)s') % {'error': e})
-    return redirect(request.META.get('HTTP_REFERER'))
+    return redirect(request.META.get('HTTP_REFERER') or 'housekeeping_monthly')
 
 
 @login_required
