@@ -489,6 +489,22 @@ def room_model_cell_save(request):
     return JsonResponse({'ok': True})
 
 
+@login_required
+def room_model_baselines_json(request):
+    """Live baseline data for refreshing the summary cards after cell edits."""
+    data = []
+    for b in room_type_baselines():
+        data.append({
+            'rt': b['room_type'].id,
+            'baseline': round(b['baseline'], 4),
+            'missing': b['missing_count'],
+            'pending': b['pending_count'],
+            'complete': b['complete'],
+            'cat_share': [c['pct'] for c in b['cat_share']],
+        })
+    return JsonResponse(data, safe=False)
+
+
 def room_model(request):
     if request.method == 'POST':
         # Each cell posted as qty_<item_id>_<room_type_id>, amort_<item_id>_<room_type_id>

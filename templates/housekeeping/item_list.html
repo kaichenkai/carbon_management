@@ -3,8 +3,8 @@
 
 {% block hk_content %}
 <div class="hk-card p-3 mb-3">
-    <h4 class="fw-bold mb-1" style="color:#111827;">{% trans "系数库管理" %}</h4>
-    <p class="hk-muted mb-0" style="font-size:13.5px;">{% trans "维护客房板块物品基础资料与碳排放系数，作为两套模型共用的核算依据" %}</p>
+    <h2 class="hk-page-title mb-1"><i class="bi bi-boxes"></i>{% trans "系数库管理" %}</h2>
+    <p class="hk-muted mb-0">{% trans "维护客房板块物品基础资料与碳排放系数，作为两套模型共用的核算依据" %}</p>
 </div>
 
 <!-- Filters + actions -->
@@ -59,9 +59,9 @@
                 {% for item in items %}
                 <tr>
                     <td>{{ item.get_category_display }}</td>
-                    <td class="hk-muted" style="font-family:monospace; font-size:13px;">{{ item.code }}</td>
+                    <td class="hk-muted" style="font-family:monospace; font-size:14px;">{{ item.code }}</td>
                     <td>
-                        <div class="fw-semibold" style="font-size:13.5px;">{{ item.name }}</div>
+                        <div class="fw-semibold" style="font-size:14px;">{{ item.name }}</div>
                         {% if item.name_en %}<div class="hk-muted" style="font-size:12px;">{{ item.name_en }}</div>{% endif %}
                     </td>
                     <td>{{ item.unit }}</td>

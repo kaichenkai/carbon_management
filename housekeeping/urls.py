@@ -18,6 +18,7 @@ urlpatterns = [
     # Room standard model
     path('room-models/', views.room_model, name='housekeeping_room_model'),
     path('room-models/cell/', views.room_model_cell_save, name='housekeeping_model_cell_save'),
+    path('room-models/baselines.json', views.room_model_baselines_json, name='housekeeping_model_baselines'),
 
     # Monthly actual consumption
     path('monthly/', views.monthly, name='housekeeping_monthly'),
